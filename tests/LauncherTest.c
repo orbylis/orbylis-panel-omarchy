@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: GPL-3.0-or-later
  *
- * oculus-panel-sandbox against a compositor that has nothing but the security context.
+ * orbylis-panel-sandbox against a compositor that has nothing but the security context.
  * usage: test-launcher LAUNCHER
  */
 #define _GNU_SOURCE

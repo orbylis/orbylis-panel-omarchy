@@ -6,7 +6,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
-import Oculus.Panel
+import Orbylis.Panel
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
@@ -14,11 +14,11 @@ import qs.Ui
 ShellRoot {
   id: root
 
-  readonly property string pluginId: Quickshell.env("OCULUS_PLUGIN_ID")
-  readonly property string widgetPath: Quickshell.env("OCULUS_PLUGIN_WIDGET")
-  readonly property string servicePath: Quickshell.env("OCULUS_PLUGIN_SERVICE")
-  readonly property string panelPath: Quickshell.env("OCULUS_PLUGIN_PANEL")
-  readonly property var settings: JSON.parse(Quickshell.env("OCULUS_PLUGIN_SETTINGS") || "{}")
+  readonly property string pluginId: Quickshell.env("ORBYLIS_PLUGIN_ID")
+  readonly property string widgetPath: Quickshell.env("ORBYLIS_PLUGIN_WIDGET")
+  readonly property string servicePath: Quickshell.env("ORBYLIS_PLUGIN_SERVICE")
+  readonly property string panelPath: Quickshell.env("ORBYLIS_PLUGIN_PANEL")
+  readonly property var settings: JSON.parse(Quickshell.env("ORBYLIS_PLUGIN_SETTINGS") || "{}")
 
   property var widget: null
   property var panel: null
@@ -30,7 +30,7 @@ ShellRoot {
 
   HostLink {
     id: link
-    path: Quickshell.env("OCULUS_PLUGIN_SOCKET")
+    path: Quickshell.env("ORBYLIS_PLUGIN_SOCKET")
     ipc: ipc
     onReady: root.sendState()
     onLost: Qt.quit()
@@ -49,7 +49,7 @@ ShellRoot {
   PluginLoader { id: loader }
 
   // The kit reads the theme once, since Omarchy's shell pushes later ones to it; here the manager rewrites the files
-  readonly property string themeDir: Quickshell.env("OCULUS_THEME_DIR") || Commons.Color.currentThemePath
+  readonly property string themeDir: Quickshell.env("ORBYLIS_THEME_DIR") || Commons.Color.currentThemePath
 
   // The kit's own watcher: it reads afresh after each change, which a FileView on its own does not reliably
   Commons.WatchedFile {
@@ -110,7 +110,7 @@ ShellRoot {
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Top
-    WlrLayershell.namespace: "oculus-panel-plugin"
+    WlrLayershell.namespace: "orbylis-panel-plugin"
     mask: Region { item: holder }
 
     Item {

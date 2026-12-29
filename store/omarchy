@@ -43,7 +43,7 @@ def plugins_dir():
 
 
 def state_file(plugin, suffix):
-    return config() / "oculus-desktop" / "panel-plugins" / f"{plugin}{suffix}"
+    return config() / "orbylis-desktop" / "panel-plugins" / f"{plugin}{suffix}"
 
 
 def check_id(plugin):
@@ -74,10 +74,10 @@ def write_json(path, value):
 # --- the marketplace ---
 
 def fetch_cached(url, name, refresh):
-    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "oculus-panel-plugins" / name
+    cache = Path(os.environ.get("XDG_CACHE_HOME") or Path.home() / ".cache") / "orbylis-panel-plugins" / name
     if refresh or not cache.exists() or time.time() - cache.stat().st_mtime > MAX_AGE:
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": "oculus-panel-plugins"})
+            request = urllib.request.Request(url, headers={"User-Agent": "orbylis-panel-plugins"})
             with urllib.request.urlopen(request, timeout=30) as reply:
                 data = json.load(reply)
             write_json(cache, data)
@@ -89,9 +89,9 @@ def fetch_cached(url, name, refresh):
 
 def catalog(refresh=False):
     """The plugins that can be installed here, most copied first."""
-    data = fetch_cached(os.environ.get("OCULUS_PLUGIN_CATALOG", CATALOG_URL), "catalog.json", refresh)
+    data = fetch_cached(os.environ.get("ORBYLIS_PLUGIN_CATALOG", CATALOG_URL), "catalog.json", refresh)
     try:
-        stats = fetch_cached(os.environ.get("OCULUS_PLUGIN_STATS", STATS_URL), "stats.json", refresh)["plugins"]
+        stats = fetch_cached(os.environ.get("ORBYLIS_PLUGIN_STATS", STATS_URL), "stats.json", refresh)["plugins"]
     except (Failure, KeyError, TypeError):
         stats = {}
     entries = []
@@ -132,7 +132,7 @@ def catalog(refresh=False):
 # --- fetching and checking ---
 
 def git(*args, cwd=None):
-    protocols = "https:file" if os.environ.get("OCULUS_PLUGIN_ALLOW_FILE") else "https"
+    protocols = "https:file" if os.environ.get("ORBYLIS_PLUGIN_ALLOW_FILE") else "https"
     environment = dict(os.environ, GIT_ALLOW_PROTOCOL=protocols, GIT_TERMINAL_PROMPT="0",
                        GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL="/dev/null")
     result = subprocess.run(["git", "-c", "core.hooksPath=/dev/null", *args], cwd=cwd, env=environment,
@@ -185,12 +185,12 @@ def validate(folder, expected_id=None):
             raise Failure(f"its {kind} entry is missing")
         usable = True
     if not usable:
-        raise Failure("Oculus has nothing to show it with (replacement bars are not supported)")
+        raise Failure("Orbylis has nothing to show it with (replacement bars are not supported)")
     return manifest
 
 
 def scan(folder):
-    scanner = os.environ.get("OCULUS_PLUGIN_SCANNER", "/usr/libexec/oculus-panel-plugins")
+    scanner = os.environ.get("ORBYLIS_PLUGIN_SCANNER", "/usr/libexec/orbylis-panel-plugins")
     result = subprocess.run([scanner, "--scan", str(folder)], capture_output=True, text=True, timeout=60)
     if result.returncode != 0:
         raise Failure("could not check what the plugin needs")
@@ -353,7 +353,7 @@ def supervised():
         return False
     try:
         bus = Gio.bus_get_sync(Gio.BusType.SYSTEM)
-        return bus.call_sync("com.oculusdesktop.Family1", "/com/oculusdesktop/Family1", "com.oculusdesktop.Family1",
+        return bus.call_sync("org.orbylis.Family1", "/org/orbylis/Family1", "org.orbylis.Family1",
                              "CanAsk", None, GLib.VariantType("(b)"), Gio.DBusCallFlags.NONE, 5000, None).unpack()[0]
     except GLib.Error as error:
         name = Gio.DBusError.get_remote_error(error) or ""

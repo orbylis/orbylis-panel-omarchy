@@ -10,7 +10,7 @@
 #include "../../core/qmlscreen.hpp"
 #include "../../core/util.hpp"
 #include "../../window/proxywindow.hpp"
-#include "oculus.hpp"
+#include "orbylis.hpp"
 
 namespace qs::wayland::toplevel {
 
@@ -58,11 +58,11 @@ class Toplevel: public QObject {
 
 public:
 	explicit Toplevel(wlr::ToplevelHandle* handle, QObject* parent);
-	// Oculus: a window told of by the stand-in, which has no handle
-	explicit Toplevel(const OculusWindow& window, QObject* parent): QObject(parent), handle(nullptr), window(window) {}
+	// Orbylis: a window told of by the stand-in, which has no handle
+	explicit Toplevel(const OrbylisWindow& window, QObject* parent): QObject(parent), handle(nullptr), window(window) {}
 
-	[[nodiscard]] quint64 oculusAddress() const { return this->window.address; }
-	void update(const OculusWindow& window);
+	[[nodiscard]] quint64 orbylisAddress() const { return this->window.address; }
+	void update(const OrbylisWindow& window);
 
 	/// Request that this toplevel is activated.
 	/// The request may be ignored by the compositor.
@@ -117,7 +117,7 @@ private slots:
 
 private:
 	wlr::ToplevelHandle* handle;
-	OculusWindow window;
+	OrbylisWindow window;
 	ProxyWindowBase* rectWindow = nullptr;
 	QRect rectangle;
 
@@ -145,7 +145,7 @@ private slots:
 
 private:
 	explicit ToplevelManager();
-	void sync(const QList<OculusWindow>& windows);
+	void sync(const QList<OrbylisWindow>& windows);
 
 	ObjectModel<Toplevel> mToplevels {this};
 	Toplevel* mActiveToplevel = nullptr;

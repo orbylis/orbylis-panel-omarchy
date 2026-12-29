@@ -1,6 +1,6 @@
 #!/usr/bin/python3 -I
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""The Omarchy commands plugins run, for a sandboxed plugin on Oculus. One program under many names."""
+"""The Omarchy commands plugins run, for a sandboxed plugin on Orbylis. One program under many names."""
 
 import json
 import os
@@ -16,7 +16,7 @@ VERSION = "4.6.3"
 
 
 def broker(request):
-    path = os.environ.get("OCULUS_PLUGIN_BROKER")
+    path = os.environ.get("ORBYLIS_PLUGIN_BROKER")
     if not path:
         sys.exit(f"{name}: not available here")
     with socket.socket(socket.AF_UNIX) as link:
@@ -167,7 +167,7 @@ def hyprctl(args):
             link.sendall(((("j/" if json_wanted else "") + request)).encode())
             reply = b"".join(iter(lambda: link.recv(65536), b"")).decode()
         print(reply)
-        failed |= reply in ("unknown request", "not supported on Oculus")
+        failed |= reply in ("unknown request", "not supported on Orbylis")
     sys.exit(1 if failed else 0)
 
 
@@ -307,5 +307,5 @@ elif name in ("omarchy-plugin-update", "omarchy-plugin-remove"):
 elif name == "omarchy-version":
     print(VERSION)
 else:
-    print(f"{name}: not supported on Oculus", file=sys.stderr)
+    print(f"{name}: not supported on Orbylis", file=sys.stderr)
     sys.exit(127)

@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.orbylis.PanelPlugins
+Exec=@libexecdir@/orbylis-panel-plugins

@@ -100,7 +100,7 @@ int main (string[] args) {
         assert_cmpstr (broker.handle (menu.printf ("toggle", "\"{\\\"mode\\\":\\\"select\\\"}\"")), EQ,
                        "cannot show a list here");
         assert_cmpstr (broker.handle (menu.printf ("toggle", "\"{\\\"menu\\\":\\\"install\\\"}\"")), EQ,
-                       "not on Oculus");
+                       "not on Orbylis");
     });
 
     Test.add_func ("/broker/actions", () => {
@@ -137,7 +137,7 @@ int main (string[] args) {
         assert_true ("no such window" in wait_for (path, picture.printf ("1")));
         assert_true ("no picture" in wait_for (path, picture.printf ("0x1")));
         broker.may_control = true;
-        assert_true ("not supported on Oculus" in wait_for (path, control));
+        assert_true ("not supported on Orbylis" in wait_for (path, control));
         broker.stop ();
 
         var edit = "{\"action\":\"edit\",\"path\":\"/x\"}";

@@ -7,11 +7,11 @@
 #include <qpa/qplatformnativeinterface.h>
 #include <wayland-client.h>
 
-#include "oculus-desktop-shell-v1-client-protocol.h"
+#include "orbylis-desktop-shell-v1-client-protocol.h"
 
 namespace {
 
-Q_LOGGING_CATEGORY(logPanel, "oculus.panel");
+Q_LOGGING_CATEGORY(logPanel, "orbylis.panel");
 
 wl_display* display() {
 	auto* wayland = qGuiApp->nativeInterface<QNativeInterface::QWaylandApplication>();
@@ -19,9 +19,9 @@ wl_display* display() {
 }
 
 void onGlobal(void* data, wl_registry* registry, uint32_t name, const char* interface, uint32_t version) {
-	if (std::strcmp(interface, oculus_panel_attach_v1_interface.name) == 0 && version >= 1) {
-		*static_cast<oculus_panel_attach_v1**>(data) = static_cast<oculus_panel_attach_v1*>(
-		    wl_registry_bind(registry, name, &oculus_panel_attach_v1_interface, 1)
+	if (std::strcmp(interface, orbylis_panel_attach_v1_interface.name) == 0 && version >= 1) {
+		*static_cast<orbylis_panel_attach_v1**>(data) = static_cast<orbylis_panel_attach_v1*>(
+		    wl_registry_bind(registry, name, &orbylis_panel_attach_v1_interface, 1)
 		);
 	}
 }
@@ -29,8 +29,8 @@ void onGlobal(void* data, wl_registry* registry, uint32_t name, const char* inte
 void onGlobalRemove(void* /*data*/, wl_registry* /*registry*/, uint32_t /*name*/) {}
 
 // Bound once, on a queue of its own so that the roundtrip does not dispatch Qt's events.
-oculus_panel_attach_v1* shell() {
-	static oculus_panel_attach_v1* bound = nullptr;
+orbylis_panel_attach_v1* shell() {
+	static orbylis_panel_attach_v1* bound = nullptr;
 	static bool tried = false;
 	if (tried || display() == nullptr) return bound;
 	tried = true;
@@ -86,6 +86,6 @@ void PanelAttach::attach() {
 	if (surface == nullptr || surface == this->mSurface) return;
 
 	this->mSurface = surface;
-	oculus_panel_attach_v1_attach(shell(), surface);
+	orbylis_panel_attach_v1_attach(shell(), surface);
 	wl_display_flush(display());
 }

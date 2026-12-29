@@ -5,10 +5,10 @@
  * the family service, and for each plugin's host.
  */
 
-private const string BUS_NAME = "com.oculusdesktop.PanelPlugins";
-private const string PATH = "/com/oculusdesktop/PanelPlugins";
+private const string BUS_NAME = "org.orbylis.PanelPlugins";
+private const string PATH = "/org/orbylis/PanelPlugins";
 
-[DBus (name = "com.oculusdesktop.gala.DesktopIntegration")]
+[DBus (name = "org.orbylis.gala.DesktopIntegration")]
 public class FakeGala : Object {
     public struct Window {
         public uint64 uid;
@@ -55,7 +55,7 @@ public class FakeGala : Object {
 }
 
 /* Stands for Wingpanel's side: keeps what is registered, and says what is asked of it */
-[DBus (name = "com.oculusdesktop.PanelIndicators")]
+[DBus (name = "org.orbylis.PanelIndicators")]
 public class FakeIndicators : Object {
     [DBus (visible = false)]
     public GenericArray<string> calls = new GenericArray<string> ();
@@ -97,7 +97,7 @@ public class FakeIndicators : Object {
     }
 }
 
-[DBus (name = "com.oculusdesktop.Family1")]
+[DBus (name = "org.orbylis.Family1")]
 public class FakeFamily : Object {
     [DBus (visible = false)]
     public bool supervised = false;
@@ -125,7 +125,7 @@ private string config (string path) {
 }
 
 private string runtime (string path) {
-    return Path.build_filename (dir, "run", "oculus-panel-plugins", path);
+    return Path.build_filename (dir, "run", "orbylis-panel-plugins", path);
 }
 
 private void save (string path, string text) {
@@ -285,7 +285,7 @@ private void plugin (string id, string entry_points) {
 }
 
 private void permissions (string id, string json) {
-    save (config ("oculus-desktop/panel-plugins/" + id + ".json"), json);
+    save (config ("orbylis/panel-plugins/" + id + ".json"), json);
 }
 
 private void start_daemon (string program) {
@@ -320,11 +320,11 @@ private void own (string name) throws Error {
 
 private void serve_desktop () throws Error {
     gala = new FakeGala ();
-    bus.register_object ("/com/oculusdesktop/gala/DesktopIntegration", gala);
+    bus.register_object ("/org/orbylis/gala/DesktopIntegration", gala);
     family = new FakeFamily ();
-    bus.register_object ("/com/oculusdesktop/Family1", family);
+    bus.register_object ("/org/orbylis/Family1", family);
     indicators = new FakeIndicators ();
-    bus.register_object ("/com/oculusdesktop/PanelIndicators", indicators);
+    bus.register_object ("/org/orbylis/PanelIndicators", indicators);
     // mutter's and the portal's answers are fixed, and their types too nested to declare: answered as messages
     bus.add_filter ((connection, message, incoming) => {
         if (!incoming || message.get_message_type () != METHOD_CALL) {
@@ -353,9 +353,9 @@ private void serve_desktop () throws Error {
         }
         return null;
     });
-    foreach (unowned var name in new string[] { "com.oculusdesktop.gala.DesktopIntegration", "com.oculusdesktop.Family1",
+    foreach (unowned var name in new string[] { "org.orbylis.gala.DesktopIntegration", "org.orbylis.Family1",
                                                 "org.gnome.Mutter.DisplayConfig", "org.freedesktop.portal.Desktop",
-                                                "com.oculusdesktop.PanelIndicators" }) {
+                                                "org.orbylis.PanelIndicators" }) {
         own (name);
     }
 }
@@ -370,7 +370,7 @@ private string panel_calls () {
 
 private void panel_says (string signal_name, Variant parameters) {
     try {
-        bus.emit_signal (indicators.client, "/com/oculusdesktop/PanelIndicators", "com.oculusdesktop.PanelIndicators",
+        bus.emit_signal (indicators.client, "/org/orbylis/PanelIndicators", "org.orbylis.PanelIndicators",
                          signal_name, parameters);
     } catch (Error e) {
         error ("%s", e.message);
@@ -404,8 +404,8 @@ private void test_plugins (string program) {
     assert_true ("--new-session" in launched);
     assert_true ("system_bus_socket" in launched);
     assert_true ("HYPRLAND_INSTANCE_SIGNATURE" in launched);
-    var grant = slurp (config ("oculus-desktop/wayland-grants/com.oculusdesktop.PanelPlugin.alpha.desktop"));
-    assert_true ("oculus_panel_attach_v1;oculus_clipboard_read;" in grant);
+    var grant = slurp (config ("orbylis/wayland-grants/org.orbylis.PanelPlugin.alpha.desktop"));
+    assert_true ("orbylis_panel_attach_v1;orbylis_clipboard_read;" in grant);
     // With full access the host is run as it is
     wait_until (() => "host beta" in slurp (Path.build_filename (dir, "log")), "beta's host");
     // but can still run Omarchy's commands, after the system's
@@ -482,10 +482,10 @@ private void test_plugins (string program) {
 
     // A panel that restarted has forgotten everything, and is told again
     indicators.calls = new GenericArray<string> ();
-    release_name ("com.oculusdesktop.PanelIndicators");
+    release_name ("org.orbylis.PanelIndicators");
     spin (100);
     try {
-        own ("com.oculusdesktop.PanelIndicators");
+        own ("org.orbylis.PanelIndicators");
     } catch (Error e) {
         error ("%s", e.message);
     }
@@ -549,7 +549,7 @@ private void test_hyprland () {
     wait_until (() => "Notes" in ask (requests, "j/clients"), "the windows");
     assert_true ("DP-1" in ask (requests, "j/monitors"));
     assert_cmpstr (ask (requests, "nonsense"), EQ, "unknown request");
-    assert_cmpstr (ask (requests, "dispatch exec ls"), EQ, "not supported on Oculus");
+    assert_cmpstr (ask (requests, "dispatch exec ls"), EQ, "not supported on Orbylis");
     assert_cmpstr (ask (requests, "dispatch workspace 2"), EQ, "ok");
     assert_cmpstr (ask (requests, "dispatch focuswindow address:0x7"), EQ, "ok");
     assert_cmpstr (ask (requests, "dispatch movetoworkspace 2,address:0x7"), EQ, "ok");
@@ -581,7 +581,7 @@ private void test_settings (FakeHost alpha) {
     alpha.send ("{\"type\":\"settings\",\"settings\":{\"n\":1}}");
     alpha.send ("{\"type\":\"settings\",\"settings\":{\"n\":2}}");
     wait_until (() => "\"n\" : 2" in slurp (config ("omarchy/shell.json")), "the settings");
-    var copy = Path.build_filename (Environment.get_home_dir (), ".local/state/oculus-panel-plugin-config/alpha/shell.json");
+    var copy = Path.build_filename (Environment.get_home_dir (), ".local/state/orbylis-panel-plugin-config/alpha/shell.json");
     wait_until (() => "\"n\" : 2" in slurp (copy), "the plugin's copy");
 
     // A plugin that swaps in its own file: its entry is saved, and a link is not read
@@ -592,8 +592,8 @@ private void test_settings (FakeHost alpha) {
 
     // A changed permission restarts that plugin; a removed one goes
     permissions ("alpha", "{\"network\":true}");
-    wait_until (() => !("oculus_clipboard_read" in slurp (
-        config ("oculus-desktop/wayland-grants/com.oculusdesktop.PanelPlugin.alpha.desktop"))), "the new grant");
+    wait_until (() => !("orbylis_clipboard_read" in slurp (
+        config ("orbylis/wayland-grants/org.orbylis.PanelPlugin.alpha.desktop"))), "the new grant");
     save (config ("omarchy/shell.json"), "{\"bar\":{\"layout\":{\"left\":[\"beta\"]}}}");
     wait_until (() => listed () == "beta:0 ", "alpha to go");
 }

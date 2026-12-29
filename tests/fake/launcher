@@ -1,4 +1,4 @@
 #!/bin/sh
-# Stands for oculus-panel-sandbox: notes what it was asked to run and runs nothing
+# Stands for orbylis-panel-sandbox: notes what it was asked to run and runs nothing
 printf '%s\n' "$@" > "$(dirname "$2")/launched"
 exec sleep 300

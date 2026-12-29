@@ -1,7 +1,7 @@
 pragma Singleton
 import QtQuick
 
-// The elementary stylesheet's colors and corners, for the kit's controls. The values are those of oculus-stylesheet's
+// The elementary stylesheet's colors and corners, for the kit's controls. The values are those of orbylis-stylesheet's
 // src/gtk-4.0: _index.scss, _exported.scss and the widget files. Under the Tokyo theme shell.toml has a [square]
 // section, and the colors are that theme's (_tokyo.scss): square corners, flat fills, a line, no bevels or shadows.
 QtObject {

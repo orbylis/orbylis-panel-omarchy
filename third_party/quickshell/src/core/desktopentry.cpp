@@ -258,9 +258,9 @@ void DesktopEntry::updateActions(const QVector<DesktopActionData>& newActions) {
 	}
 }
 
-// Oculus: in a plugin's sandbox the app cannot run, so it is asked for by name of what starts it outside
+// Orbylis: in a plugin's sandbox the app cannot run, so it is asked for by name of what starts it outside
 void DesktopEntry::execute() const {
-	if (qEnvironmentVariableIsSet("OCULUS_PLUGIN_LAUNCH")) {
+	if (qEnvironmentVariableIsSet("ORBYLIS_PLUGIN_LAUNCH")) {
 		DesktopEntry::doExec({"gtk-launch", this->mId}, QString());
 		return;
 	}
@@ -349,7 +349,7 @@ void DesktopEntry::doExec(const QList<QString>& execString, const QString& worki
 }
 
 void DesktopAction::execute() const {
-	if (qEnvironmentVariableIsSet("OCULUS_PLUGIN_LAUNCH")) {
+	if (qEnvironmentVariableIsSet("ORBYLIS_PLUGIN_LAUNCH")) {
 		DesktopEntry::doExec({"gtk-launch", this->entry->mId, "--action", this->mId}, QString());
 		return;
 	}

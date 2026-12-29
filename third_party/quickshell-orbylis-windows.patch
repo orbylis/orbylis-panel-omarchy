@@ -13,7 +13,7 @@
  
 -void Toplevel::activate() { this->handle->activate(); }
 -void Toplevel::close() { this->handle->close(); }
-+void Toplevel::update(const OculusWindow& window) {
++void Toplevel::update(const OrbylisWindow& window) {
 +	auto old = this->window;
 +	this->window = window;
 +	if (old.appId != window.appId) emit this->appIdChanged();
@@ -23,14 +23,14 @@
 +
 +void Toplevel::activate() {
 +	if (this->handle) this->handle->activate();
-+	else OculusWindows::dispatch("focuswindow address:0x" + QString::number(this->window.address, 16));
++	else OrbylisWindows::dispatch("focuswindow address:0x" + QString::number(this->window.address, 16));
 +}
  
 -QString Toplevel::appId() const { return this->handle->appId(); }
 -QString Toplevel::title() const { return this->handle->title(); }
 +void Toplevel::close() {
 +	if (this->handle) this->handle->close();
-+	else OculusWindows::dispatch("closewindow address:0x" + QString::number(this->window.address, 16));
++	else OrbylisWindows::dispatch("closewindow address:0x" + QString::number(this->window.address, 16));
 +}
 +
 +QString Toplevel::appId() const { return this->handle ? this->handle->appId() : this->window.appId; }
@@ -99,8 +99,8 @@
  }
  
  ToplevelManager::ToplevelManager() {
-+	if (OculusWindows::inSandbox()) {
-+		new OculusWindows([this](const QList<OculusWindow>& windows) { this->sync(windows); }, this);
++	if (OrbylisWindows::inSandbox()) {
++		new OrbylisWindows([this](const QList<OrbylisWindow>& windows) { this->sync(windows); }, this);
 +		return;
 +	}
 +
@@ -119,7 +119,7 @@
 +	return nullptr;
 +}
 +
-+void ToplevelManager::sync(const QList<OculusWindow>& windows) {
++void ToplevelManager::sync(const QList<OrbylisWindow>& windows) {
 +	auto there = [&windows](quint64 address) {
 +		for (const auto& window: windows) {
 +			if (window.address == address) return true;
@@ -158,7 +158,7 @@
  #include "../../core/qmlscreen.hpp"
  #include "../../core/util.hpp"
  #include "../../window/proxywindow.hpp"
-+#include "oculus.hpp"
++#include "orbylis.hpp"
  
  namespace qs::wayland::toplevel {
  
@@ -166,11 +166,11 @@
  
  public:
  	explicit Toplevel(wlr::ToplevelHandle* handle, QObject* parent);
-+	// Oculus: a window told of by the stand-in, which has no handle
-+	explicit Toplevel(const OculusWindow& window, QObject* parent): QObject(parent), handle(nullptr), window(window) {}
++	// Orbylis: a window told of by the stand-in, which has no handle
++	explicit Toplevel(const OrbylisWindow& window, QObject* parent): QObject(parent), handle(nullptr), window(window) {}
 +
-+	[[nodiscard]] quint64 oculusAddress() const { return this->window.address; }
-+	void update(const OculusWindow& window);
++	[[nodiscard]] quint64 orbylisAddress() const { return this->window.address; }
++	void update(const OrbylisWindow& window);
  
  	/// Request that this toplevel is activated.
  	/// The request may be ignored by the compositor.
@@ -178,7 +178,7 @@
  
  private:
  	wlr::ToplevelHandle* handle;
-+	OculusWindow window;
++	OrbylisWindow window;
  	ProxyWindowBase* rectWindow = nullptr;
  	QRect rectangle;
  
@@ -194,7 +194,7 @@
  
  private:
  	explicit ToplevelManager();
-+	void sync(const QList<OculusWindow>& windows);
++	void sync(const QList<OrbylisWindow>& windows);
  
  	ObjectModel<Toplevel> mToplevels {this};
  	Toplevel* mActiveToplevel = nullptr;
@@ -204,7 +204,7 @@
  qt_add_library(quickshell-wayland-toplevel-management STATIC
  	wlr_toplevel.cpp
  	qml.cpp
-+	oculus.cpp
++	orbylis.cpp
  )
  
  qt_add_qml_module(quickshell-wayland-toplevel-management
@@ -217,12 +217,12 @@
  	wlp-foreign-toplevel
  )
  
---- a/src/wayland/toplevel/oculus.hpp
-+++ b/src/wayland/toplevel/oculus.hpp
+--- a/src/wayland/toplevel/orbylis.hpp
++++ b/src/wayland/toplevel/orbylis.hpp
 @@ -0,0 +1,46 @@
 +#pragma once
 +
-+// Oculus: a plugin's sandbox has no wlr foreign toplevel protocol. Windows come from the stand-in for Hyprland's
++// Orbylis: a plugin's sandbox has no wlr foreign toplevel protocol. Windows come from the stand-in for Hyprland's
 +// sockets, and pictures of them from the manager outside, each only if the plugin was allowed.
 +
 +#include <functional>
@@ -237,20 +237,20 @@
 +
 +namespace qs::wayland::toplevel {
 +
-+struct OculusWindow {
++struct OrbylisWindow {
 +	quint64 address = 0;
 +	QString appId;
 +	QString title;
 +	bool activated = false;
 +};
 +
-+class OculusWindows: public QObject {
++class OrbylisWindows: public QObject {
 +	Q_OBJECT;
 +
 +public:
-+	using Listener = std::function<void(const QList<OculusWindow>&)>;
++	using Listener = std::function<void(const QList<OrbylisWindow>&)>;
 +
-+	OculusWindows(Listener listener, QObject* parent);
++	OrbylisWindows(Listener listener, QObject* parent);
 +
 +	static bool inSandbox();
 +	static void dispatch(const QString& command);
@@ -266,10 +266,10 @@
 +};
 +
 +} // namespace qs::wayland::toplevel
---- a/src/wayland/toplevel/oculus.cpp
-+++ b/src/wayland/toplevel/oculus.cpp
+--- a/src/wayland/toplevel/orbylis.cpp
++++ b/src/wayland/toplevel/orbylis.cpp
 @@ -0,0 +1,110 @@
-+#include "oculus.hpp"
++#include "orbylis.hpp"
 +#include <utility>
 +
 +#include <qjsonarray.h>
@@ -313,7 +313,7 @@
 +
 +} // namespace
 +
-+OculusWindows::OculusWindows(Listener listener, QObject* parent)
++OrbylisWindows::OrbylisWindows(Listener listener, QObject* parent)
 +    : QObject(parent)
 +    , listener(std::move(listener)) {
 +	auto path = hyprlandSocket(".socket2.sock");
@@ -322,7 +322,7 @@
 +	// Several events come together, such as a new window and its focus
 +	this->soon.setSingleShot(true);
 +	this->soon.setInterval(50);
-+	QObject::connect(&this->soon, &QTimer::timeout, this, &OculusWindows::refresh);
++	QObject::connect(&this->soon, &QTimer::timeout, this, &OrbylisWindows::refresh);
 +	QObject::connect(&this->events, &QLocalSocket::readyRead, this, [this]() {
 +		this->events.readAll();
 +		this->soon.start();
@@ -331,11 +331,11 @@
 +	this->refresh();
 +}
 +
-+bool OculusWindows::inSandbox() { return qEnvironmentVariableIsSet("OCULUS_PLUGIN_LAUNCH"); }
++bool OrbylisWindows::inSandbox() { return qEnvironmentVariableIsSet("ORBYLIS_PLUGIN_LAUNCH"); }
 +
-+void OculusWindows::refresh() {
++void OrbylisWindows::refresh() {
 +	ask(hyprlandSocket(".socket.sock"), "j/clients", false, this, [this](const QByteArray& reply) {
-+		QList<OculusWindow> windows;
++		QList<OrbylisWindow> windows;
 +		for (const auto& entry: QJsonDocument::fromJson(reply).array()) {
 +			auto object = entry.toObject();
 +			auto address = object.value("address").toString().toULongLong(nullptr, 16);
@@ -351,14 +351,14 @@
 +	});
 +}
 +
-+void OculusWindows::dispatch(const QString& command) {
++void OrbylisWindows::dispatch(const QString& command) {
 +	auto path = hyprlandSocket(".socket.sock");
 +	if (path.isEmpty()) return;
 +	// Outlives the window it was about, so it has no owner
 +	ask(path, ("dispatch " + command).toUtf8(), false, nullptr, [](const QByteArray&) {});
 +}
 +
-+void OculusWindows::picture(
++void OrbylisWindows::picture(
 +    quint64 address,
 +    QSize size,
 +    QObject* context,
@@ -372,7 +372,7 @@
 +	};
 +	auto line = QJsonDocument(request).toJson(QJsonDocument::Compact) + '\n';
 +
-+	ask(qEnvironmentVariable("OCULUS_PLUGIN_BROKER"), line, true, context, [done](const QByteArray& reply) {
++	ask(qEnvironmentVariable("ORBYLIS_PLUGIN_BROKER"), line, true, context, [done](const QByteArray& reply) {
 +		auto result = QJsonDocument::fromJson(reply).object().value("result").toString();
 +		done(QImage::fromData(QByteArray::fromBase64(result.toLatin1()), "PNG"));
 +	});
@@ -411,13 +411,13 @@
  	emit this->liveChanged();
  }
  
-+quint64 ScreencopyView::oculusAddress() const {
++quint64 ScreencopyView::orbylisAddress() const {
 +	auto* source = qobject_cast<toplevel::Toplevel*>(this->mCaptureSource);
-+	return source ? source->oculusAddress() : 0;
++	return source ? source->orbylisAddress() : 0;
 +}
 +
 +void ScreencopyView::fetchPicture() {
-+	auto address = this->oculusAddress();
++	auto address = this->orbylisAddress();
 +	if (address == 0 || this->mFetching) return;
 +	this->mFetching = true;
 +
@@ -427,9 +427,9 @@
 +	                                                    : this->bConstraintSize.value();
 +	size = size.isEmpty() ? QSizeF(480, 300) : size * scale;
 +
-+	toplevel::OculusWindows::picture(address, size.toSize(), this, [this, address](const QImage& picture) {
++	toplevel::OrbylisWindows::picture(address, size.toSize(), this, [this, address](const QImage& picture) {
 +		this->mFetching = false;
-+		if (address != this->oculusAddress() || picture.isNull()) return;
++		if (address != this->orbylisAddress() || picture.isNull()) return;
 +		this->mPicture = picture;
 +		this->mPictureChanged = true;
 +		this->setFlag(QQuickItem::ItemHasContents);
@@ -441,7 +441,7 @@
 +
  void ScreencopyView::createContext() {
  	this->destroyContext(false);
-+	if (this->oculusAddress() != 0) {
++	if (this->orbylisAddress() != 0) {
 +		this->fetchPicture();
 +		this->mPictureTimer.start();
 +		return;
@@ -466,7 +466,7 @@
  
  void ScreencopyView::captureFrame() {
 -	if (this->context) this->context->captureFrame();
-+	if (this->oculusAddress() != 0) this->fetchPicture();
++	if (this->orbylisAddress() != 0) this->fetchPicture();
 +	else if (this->context) this->context->captureFrame();
  	else qmlWarning(this) << "Cannot capture frame, as no recording context is ready.";
  }
@@ -476,7 +476,7 @@
  	this->QQuickItem::componentComplete();
  
 +	// Pictures need none of the graphics buffers
-+	if (toplevel::OculusWindows::inSandbox()) {
++	if (toplevel::OrbylisWindows::inSandbox()) {
 +		this->onBuffersReady();
 +		return;
 +	}
@@ -522,8 +522,8 @@
  	Q_OBJECT_BINDABLE_PROPERTY(ScreencopyView, QSizeF, bImplicitSize, &ScreencopyView::updateImplicitSize);
  	// clang-format on
  
-+	// Oculus: a picture of a window in place of a stream of its buffers
-+	[[nodiscard]] quint64 oculusAddress() const;
++	// Orbylis: a picture of a window in place of a stream of its buffers
++	[[nodiscard]] quint64 orbylisAddress() const;
 +	void fetchPicture();
 +
 +	QImage mPicture;
@@ -550,8 +550,8 @@
  		return this->ipc->bindableActiveToplevel().value() == this;
  	});
  
-+	// Oculus: the handle is found by address, and may appear after this does
-+	if (OculusWindows::inSandbox()) {
++	// Orbylis: the handle is found by address, and may appear after this does
++	if (OrbylisWindows::inSandbox()) {
 +		QObject::connect(
 +		    ToplevelManager::instance()->toplevels(),
 +		    &UntypedObjectModel::valuesChanged,
@@ -568,7 +568,7 @@
  HyprlandToplevel::HyprlandToplevel(HyprlandIpc* ipc, Toplevel* toplevel): HyprlandToplevel(ipc) {
  	this->mWaylandHandle = toplevel->implHandle();
 +	if (!this->mWaylandHandle) {
-+		this->setAddress(toplevel->oculusAddress());
++		this->setAddress(toplevel->orbylisAddress());
 +		if (auto* known = ipc->findToplevelByAddress(this->mAddress, false)) this->setHyprlandHandle(known);
 +		return;
 +	}
@@ -580,7 +580,7 @@
  }
  
  Toplevel* HyprlandToplevel::waylandHandle() {
-+	if (OculusWindows::inSandbox()) return ToplevelManager::instance()->forAddress(this->mAddress);
++	if (OrbylisWindows::inSandbox()) return ToplevelManager::instance()->forAddress(this->mAddress);
 +
  	return ToplevelManager::instance()->forImpl(this->mWaylandHandle);
  }

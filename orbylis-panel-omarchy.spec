@@ -1,12 +1,12 @@
-# Oculus-original component (no upstream elementary repo): runs Omarchy bar plugins in Wingpanel.
+# Orbylis-original component (no upstream elementary repo): runs Omarchy bar plugins in Wingpanel.
 
-Name:           oculus-panel-omarchy
+Name:           orbylis-panel-omarchy
 Version:        27.0
 Release:        %autorelease -b 7
 Summary:        Omarchy plugin indicator for the panel
 # Ours is GPL-3.0-or-later; the bundled Quickshell is LGPL-3.0-only and Omarchy's QML kit is MIT
 License:        GPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-panel-omarchy
+URL:            https://github.com/orbylis/orbylis-panel-omarchy
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -49,9 +49,9 @@ BuildRequires:  qt6-qtshadertools-devel
 BuildRequires:  qt6-qtsvg-devel
 
 # The attach protocol, and window pictures
-Requires:       oculus-gala >= 27.0-47
+Requires:       orbylis-gala >= 27.0-47
 # The panel indicator service
-Requires:       oculus-wingpanel >= 27.0-20
+Requires:       orbylis-wingpanel >= 27.0-20
 Requires:       bubblewrap
 Requires:       xdg-dbus-proxy
 Requires:       git-core
@@ -70,7 +70,7 @@ Requires:       qt6-qtmultimedia%{?_isa}
 Requires:       qt6-qt5compat%{?_isa}
 Requires:       wl-clipboard
 # The compositor is what keeps the clipboard from a plugin that was not allowed it
-Requires:       mutter >= 51.2-1.oculus7
+Requires:       mutter >= 51.2-1.orbylis7
 
 Provides:       bundled(quickshell) = 0.3.2
 # Plugins under Tokyo
@@ -94,7 +94,7 @@ The panel indicator that shows Omarchy bar plugins in the panel.
 
 %install
 %meson_install
-install -Dpm0755 build-host/quickshell/src/oculus-panel-host %{buildroot}%{_libexecdir}/oculus-panel-host
+install -Dpm0755 build-host/quickshell/src/orbylis-panel-host %{buildroot}%{_libexecdir}/orbylis-panel-host
 install -Dpm0644 third_party/quickshell/LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE.quickshell
 install -Dpm0644 third_party/omarchy-shell/LICENSE %{buildroot}%{_licensedir}/%{name}/LICENSE.omarchy
 install -Dpm0644 COPYING %{buildroot}%{_licensedir}/%{name}/COPYING
@@ -105,12 +105,12 @@ install -Dpm0644 COPYING %{buildroot}%{_licensedir}/%{name}/COPYING
 %license %{_licensedir}/%{name}/LICENSE.quickshell
 %{_bindir}/omarchy
 %{_bindir}/omarchy-shell
-%{_libexecdir}/oculus-panel-emoji
-%{_libexecdir}/oculus-panel-host
-%{_libexecdir}/oculus-panel-plugins
-%{_libexecdir}/oculus-panel-sandbox
-%{_datadir}/dbus-1/services/com.oculusdesktop.PanelPlugins.service
-%{_datadir}/oculus-panel-omarchy/
+%{_libexecdir}/orbylis-panel-emoji
+%{_libexecdir}/orbylis-panel-host
+%{_libexecdir}/orbylis-panel-plugins
+%{_libexecdir}/orbylis-panel-sandbox
+%{_datadir}/dbus-1/services/org.orbylis.PanelPlugins.service
+%{_datadir}/orbylis-panel-omarchy/
 %{_datadir}/omarchy
 
 %changelog

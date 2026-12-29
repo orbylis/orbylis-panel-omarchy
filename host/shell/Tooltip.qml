@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // The bar's tooltip, which Omarchy's bar draws for a widget that asks: under it, after a moment over it. It looks
-// like the panel's own tooltips (oculus-stylesheet and Granite's Tooltip.scss), the same in the light and dark styles.
+// like the panel's own tooltips (orbylis-stylesheet and Granite's Tooltip.scss), the same in the light and dark styles.
 // Under a square theme it is flat, with a line round it, in that theme's colors.
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
 import qs.Commons as Commons
-import Oculus.Panel
+import Orbylis.Panel
 
 Item {
   id: root
@@ -38,7 +38,7 @@ Item {
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "oculus-panel-plugin-tooltip"
+    WlrLayershell.namespace: "orbylis-panel-plugin-tooltip"
     mask: Region {} // the pointer goes through to whatever is under it
 
     // The stylesheet's shadow(1), without effects that need the graphics card

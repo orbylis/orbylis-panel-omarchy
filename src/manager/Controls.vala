@@ -3,21 +3,21 @@
  */
 
 /**
- * What Omarchy's commands change on the desktop, done with Oculus's own services for a plugin allowed to: screen
+ * What Omarchy's commands change on the desktop, done with Orbylis's own services for a plugin allowed to: screen
  * brightness (gala), night light (the settings daemon), power mode (UPower) and Bluetooth (BlueZ).
  */
 namespace PanelPlugins.Controls {
-    private const string GALA = "com.oculusdesktop.gala.BrightnessManager";
-    private const string GALA_PATH = "/com/oculusdesktop/gala/BrightnessManager";
+    private const string GALA = "org.orbylis.gala.BrightnessManager";
+    private const string GALA_PATH = "/org/orbylis/gala/BrightnessManager";
     private const string PROFILES = "org.freedesktop.UPower.PowerProfiles";
     private const string PROFILES_PATH = "/org/freedesktop/UPower/PowerProfiles";
-    private const string WINDOWS = "com.oculusdesktop.gala.DesktopIntegration";
-    private const string WINDOWS_PATH = "/com/oculusdesktop/gala/DesktopIntegration";
+    private const string WINDOWS = "org.orbylis.gala.DesktopIntegration";
+    private const string WINDOWS_PATH = "/org/orbylis/gala/DesktopIntegration";
     private const int MAX_PATTERN = 200;
     private const int MAX_PICTURE = 1280;
     private const string INPUT_SCHEMA = "org.gnome.desktop.input-sources";
     /* What the Hyprland stand-in calls the one keyboard it reports */
-    public const string KEYBOARD = "oculus-keyboard";
+    public const string KEYBOARD = "orbylis-keyboard";
     private const string LOGIN = "org.freedesktop.login1";
     private const string BACKGROUND_SCHEMA = "org.gnome.desktop.background";
     private const string INTERFACE_SCHEMA = "org.gnome.desktop.interface";
@@ -50,7 +50,7 @@ namespace PanelPlugins.Controls {
             case "bluetooth":
                 return yield bluetooth (arguments);
             default:
-                throw new IOError.NOT_SUPPORTED ("not supported on Oculus");
+                throw new IOError.NOT_SUPPORTED ("not supported on Orbylis");
         }
     }
 

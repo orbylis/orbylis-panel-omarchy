@@ -96,8 +96,8 @@ private:
 	Q_OBJECT_BINDABLE_PROPERTY(ScreencopyView, QSizeF, bImplicitSize, &ScreencopyView::updateImplicitSize);
 	// clang-format on
 
-	// Oculus: a picture of a window in place of a stream of its buffers
-	[[nodiscard]] quint64 oculusAddress() const;
+	// Orbylis: a picture of a window in place of a stream of its buffers
+	[[nodiscard]] quint64 orbylisAddress() const;
 	void fetchPicture();
 
 	QImage mPicture;

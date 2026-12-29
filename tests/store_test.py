@@ -45,8 +45,8 @@ class StoreTest(unittest.TestCase):
             {"id": "a.bar", "repo": "x", "installAvailable": True, "kind": "Bar"},
         ]}))
         os.environ.update(XDG_CONFIG_HOME=str(self.root / "config"), XDG_CACHE_HOME=str(self.root / "cache"),
-                          OCULUS_PLUGIN_CATALOG=catalog.as_uri(), OCULUS_PLUGIN_STATS=(self.root / "no").as_uri(),
-                          OCULUS_PLUGIN_SCANNER=str(scanner), OCULUS_PLUGIN_ALLOW_FILE="1")
+                          ORBYLIS_PLUGIN_CATALOG=catalog.as_uri(), ORBYLIS_PLUGIN_STATS=(self.root / "no").as_uri(),
+                          ORBYLIS_PLUGIN_SCANNER=str(scanner), ORBYLIS_PLUGIN_ALLOW_FILE="1")
 
     def commit(self, files):
         for name, text in files.items():

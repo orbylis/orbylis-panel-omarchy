@@ -1,12 +1,12 @@
 # The manager. The host is built with CMake from host/ (see README.md).
-project('oculus-panel-omarchy', 'vala', 'c', 'cpp', version: '0.1.0', meson_version: '>= 0.64',
+project('orbylis-panel-omarchy', 'vala', 'c', 'cpp', version: '0.1.0', meson_version: '>= 0.64',
         default_options: ['cpp_std=c++20'])
 
 prefix = get_option('prefix')
 libdir = prefix / get_option('libdir')
 libexecdir = prefix / get_option('libexecdir')
 datadir = prefix / get_option('datadir')
-shell_dir = datadir / 'oculus-panel-omarchy' / 'shell'
+shell_dir = datadir / 'orbylis-panel-omarchy' / 'shell'
 
 gio_deps = [dependency('gio-2.0'), dependency('gio-unix-2.0'), dependency('json-glib-1.0'), meson.get_compiler('vala').find_library('posix'),
             meson.get_compiler('c').find_library('m')]
@@ -17,7 +17,7 @@ security_context = dependency('wayland-protocols').get_variable('pkgdatadir') / 
 security_context_protocol = custom_target(output: 'security-context-v1-protocol.c', input: security_context,
                                           command: [scanner, 'private-code', '@INPUT@', '@OUTPUT@'])
 launcher = executable(
-    'oculus-panel-sandbox',
+    'orbylis-panel-sandbox',
     'src/sandbox/launcher.c',
     custom_target(output: 'security-context-v1-client-protocol.h', input: security_context,
                   command: [scanner, 'client-header', '@INPUT@', '@OUTPUT@']),
@@ -28,10 +28,10 @@ launcher = executable(
 )
 
 constants = configuration_data()
-constants.set_quoted('HOST_PATH', libexecdir / 'oculus-panel-host')
+constants.set_quoted('HOST_PATH', libexecdir / 'orbylis-panel-host')
 constants.set_quoted('SHELL_DIR', shell_dir)
-constants.set_quoted('LAUNCHER_PATH', libexecdir / 'oculus-panel-sandbox')
-constants.set_quoted('EMOJI_PATH', libexecdir / 'oculus-panel-emoji')
+constants.set_quoted('LAUNCHER_PATH', libexecdir / 'orbylis-panel-sandbox')
+constants.set_quoted('EMOJI_PATH', libexecdir / 'orbylis-panel-emoji')
 
 config_sources = files('src/manager/Config.vala', 'src/manager/Permissions.vala', 'src/manager/Sandbox.vala', 'src/manager/Scan.vala', 'src/manager/Theme.vala',
                        'src/manager/Menu.vala', 'src/manager/HyprlandModel.vala', 'src/manager/Desktop.vala', 'src/manager/HyprlandServer.vala',
@@ -40,7 +40,7 @@ service_sources = files('src/manager/Main.vala', 'src/manager/Application.vala',
                         'src/manager/Broker.vala', 'src/manager/Wingpanel.vala')
 
 executable(
-    'oculus-panel-plugins',
+    'orbylis-panel-plugins',
     config_sources,
     service_sources,
     configure_file(input: 'src/manager/Constants.vala.in', output: '@BASENAME@', configuration: constants),
@@ -50,7 +50,7 @@ executable(
 )
 
 executable(
-    'oculus-panel-emoji',
+    'orbylis-panel-emoji',
     files('src/emoji/EmojiWindow.vala', 'src/emoji/Main.vala'),
     dependencies: [dependency('gtk4', version: '>=4.10')],
     install: true,
@@ -58,7 +58,7 @@ executable(
 )
 
 # The stand-ins for Omarchy's commands: one program under many names
-bin_dir = datadir / 'oculus-panel-omarchy' / 'bin'
+bin_dir = datadir / 'orbylis-panel-omarchy' / 'bin'
 install_data('shims/omarchy-shim', install_dir: bin_dir, install_mode: 'rwxr-xr-x')
 foreach name : ['omarchy-notification-send', 'notify-send', 'omarchy-launch-floating-terminal-with-presentation',
                 'omarchy-launch-tui', 'omarchy-launch-or-focus-tui', 'omarchy-launch-terminal', 'xdg-terminal-exec',
@@ -75,8 +75,8 @@ foreach name : ['omarchy-notification-send', 'notify-send', 'omarchy-launch-floa
 endforeach
 
 configure_file(
-    input: 'data/com.oculusdesktop.PanelPlugins.service.in',
-    output: 'com.oculusdesktop.PanelPlugins.service',
+    input: 'data/org.orbylis.PanelPlugins.service.in',
+    output: 'org.orbylis.PanelPlugins.service',
     configuration: {'libexecdir': libexecdir},
     install_dir: datadir / 'dbus-1' / 'services'
 )
@@ -90,7 +90,7 @@ test('shims', find_program('python3'), args: ['-I', files('tests/shim_test.py')]
 
 # Omarchy's kit, with the host's shell on top
 # Some plugins name Omarchy's own folder, not OMARCHY_PATH
-install_symlink('omarchy', pointing_to: 'oculus-panel-omarchy', install_dir: datadir)
+install_symlink('omarchy', pointing_to: 'orbylis-panel-omarchy', install_dir: datadir)
 
 install_subdir('third_party/omarchy-shell/Ui', install_dir: shell_dir)
 install_subdir('third_party/omarchy-shell/Commons', install_dir: shell_dir)

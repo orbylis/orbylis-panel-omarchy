@@ -1,19 +1,19 @@
-* Mon Dec 28 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-5
+* Mon Dec 28 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-5
 - fix: give full-access plugins Omarchy's commands
 
-* Mon Dec 28 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-4
+* Mon Dec 28 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-4
 - feat: show plugins through Wingpanel's panel indicator service
 
-* Sun Dec 27 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-3
+* Sun Dec 27 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-3
 - feat: Tokyo uses Omarchy's default fonts
 - feat: plugin controls under Tokyo are Omarchy's own
 - fix: under Tokyo nothing casts a shadow, and focus is drawn as Omarchy draws it
 - fix: a focused field takes the accent border in Tokyo Night too
 - feat: plugins follow the Tokyo theme
 
-* Sat Dec 26 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-2
+* Sat Dec 26 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-2
 - feat: glass panels for plugins under Stained Glass
 
-* Fri Dec 25 2026 Oculus Desktop <noreply@oculus-desktop.invalid> - 27.0-1
+* Fri Dec 25 2026 Orbylis Desktop <noreply@orbylis-desktop.invalid> - 27.0-1
 - Initial package
 

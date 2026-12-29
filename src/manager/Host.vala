@@ -183,7 +183,7 @@ public class PanelPlugins.Host : Object {
             home = Environment.get_home_dir (),
             runtime_dir = Environment.get_user_runtime_dir (),
             plugin_dir = Path.build_filename (config, "omarchy", "plugins", widget.id),
-            state_dir = Path.build_filename (Environment.get_home_dir (), ".local", "state", "oculus-panel-plugins", widget.id),
+            state_dir = Path.build_filename (Environment.get_home_dir (), ".local", "state", "orbylis-panel-plugins", widget.id),
             omarchy_path = Path.get_dirname (SHELL_DIR),
             theme_dir = Path.build_filename (runtime_dir, ".theme")
         };
@@ -192,7 +192,7 @@ public class PanelPlugins.Host : Object {
         DirUtils.create_with_parents (dir, 0700);
         DirUtils.create_with_parents (paths.state_dir, 0700);
         paths.config_dir = Path.build_filename (Environment.get_home_dir (), ".local", "state",
-                                                "oculus-panel-plugin-config", widget.id);
+                                                "orbylis-panel-plugin-config", widget.id);
         DirUtils.create_with_parents (paths.config_dir, 0700);
         shell_config = Path.build_filename (paths.config_dir, "shell.json");
         write_shell_config (Path.build_filename (config, "omarchy"));
@@ -254,7 +254,7 @@ public class PanelPlugins.Host : Object {
     }
 
     public static string permissions_path (string id) {
-        return Path.build_filename (Environment.get_user_config_dir (), "oculus-desktop", "panel-plugins", id + ".json");
+        return Path.build_filename (Environment.get_user_config_dir (), "orbylis-desktop", "panel-plugins", id + ".json");
     }
 
     public void stop () {
@@ -282,18 +282,18 @@ public class PanelPlugins.Host : Object {
     }
 
     private string app_id () {
-        return "com.oculusdesktop.PanelPlugin." + widget.id;
+        return "org.orbylis.PanelPlugin." + widget.id;
     }
 
     // Lets the sandboxed host, and nothing else about it, place layer surfaces and attach them to the panel
     private void grant_wayland () throws Error {
-        var dir = Path.build_filename (Environment.get_user_config_dir (), "oculus-desktop", "wayland-grants");
+        var dir = Path.build_filename (Environment.get_user_config_dir (), "orbylis-desktop", "wayland-grants");
         DirUtils.create_with_parents (dir, 0700);
         FileUtils.set_contents (Path.build_filename (dir, app_id () + ".desktop"),
                                 "[Desktop Entry]\nType=Application\nName=%s\n".printf (widget.id) +
-                                "X-KDE-Wayland-Interfaces=zwlr_layer_shell_v1;oculus_panel_attach_v1;" +
+                                "X-KDE-Wayland-Interfaces=zwlr_layer_shell_v1;orbylis_panel_attach_v1;" +
                                 // Not an interface: mutter offers a plugin the clipboard only with this
-                                (permissions.clipboard ? "oculus_clipboard_read;" : "") + "\n");
+                                (permissions.clipboard ? "orbylis_clipboard_read;" : "") + "\n");
     }
 
     // Returns once the proxy listens
@@ -355,13 +355,13 @@ public class PanelPlugins.Host : Object {
         }
 
         string[,] environment = {
-            { "OCULUS_PLUGIN_ID", widget.id },
-            { "OCULUS_PLUGIN_WIDGET", widget.widget_path },
-            { "OCULUS_PLUGIN_SERVICE", widget.service_path },
-            { "OCULUS_PLUGIN_PANEL", widget.panel_path },
-            { "OCULUS_PLUGIN_SETTINGS", widget.settings },
-            { "OCULUS_PLUGIN_SOCKET", Path.build_filename (runtime, "host.sock") },
-            { "OCULUS_PLUGIN_BROKER", Path.build_filename (runtime, "broker.sock") },
+            { "ORBYLIS_PLUGIN_ID", widget.id },
+            { "ORBYLIS_PLUGIN_WIDGET", widget.widget_path },
+            { "ORBYLIS_PLUGIN_SERVICE", widget.service_path },
+            { "ORBYLIS_PLUGIN_PANEL", widget.panel_path },
+            { "ORBYLIS_PLUGIN_SETTINGS", widget.settings },
+            { "ORBYLIS_PLUGIN_SOCKET", Path.build_filename (runtime, "host.sock") },
+            { "ORBYLIS_PLUGIN_BROKER", Path.build_filename (runtime, "broker.sock") },
             { "QT_QPA_PLATFORM", "wayland" },
             { "QT_QUICK_BACKEND", Environment.get_variable ("QT_QUICK_BACKEND") ?? "" }
         };
@@ -393,10 +393,10 @@ public class PanelPlugins.Host : Object {
         if (hyprland != null) {
             args.add ("--ro-bind");
             args.add (Path.build_filename (dir, "hypr"));
-            args.add (Path.build_filename (runtime, "hypr", "oculus"));
+            args.add (Path.build_filename (runtime, "hypr", "orbylis"));
             args.add ("--setenv");
             args.add ("HYPRLAND_INSTANCE_SIGNATURE");
-            args.add ("oculus");
+            args.add ("orbylis");
         }
         args.add ("--setenv");
         args.add ("WAYLAND_DISPLAY");
@@ -475,15 +475,15 @@ public class PanelPlugins.Host : Object {
             launcher.setenv ("PATH", "%s:%s".printf (Environment.get_variable ("PATH") ?? "/usr/bin",
                                                      Path.build_filename (paths.omarchy_path, "bin")), true);
             launcher.setenv ("OMARCHY_PATH", paths.omarchy_path, true);
-            launcher.setenv ("OCULUS_PLUGIN_ID", widget.id, true);
-            launcher.setenv ("OCULUS_PLUGIN_WIDGET", widget.widget_path, true);
-            launcher.setenv ("OCULUS_PLUGIN_SERVICE", widget.service_path, true);
-            launcher.setenv ("OCULUS_PLUGIN_PANEL", widget.panel_path, true);
+            launcher.setenv ("ORBYLIS_PLUGIN_ID", widget.id, true);
+            launcher.setenv ("ORBYLIS_PLUGIN_WIDGET", widget.widget_path, true);
+            launcher.setenv ("ORBYLIS_PLUGIN_SERVICE", widget.service_path, true);
+            launcher.setenv ("ORBYLIS_PLUGIN_PANEL", widget.panel_path, true);
             // With full access the plugin has the real home folder, which holds no Omarchy theme
-            launcher.setenv ("OCULUS_THEME_DIR", paths.theme_dir, true);
-            launcher.setenv ("OCULUS_PLUGIN_SETTINGS", widget.settings, true);
-            launcher.setenv ("OCULUS_PLUGIN_SOCKET", socket_path, true);
-            launcher.setenv ("OCULUS_PLUGIN_BROKER", Path.build_filename (Path.get_dirname (socket_path), "broker.sock"), true);
+            launcher.setenv ("ORBYLIS_THEME_DIR", paths.theme_dir, true);
+            launcher.setenv ("ORBYLIS_PLUGIN_SETTINGS", widget.settings, true);
+            launcher.setenv ("ORBYLIS_PLUGIN_SOCKET", socket_path, true);
+            launcher.setenv ("ORBYLIS_PLUGIN_BROKER", Path.build_filename (Path.get_dirname (socket_path), "broker.sock"), true);
         }
 
         try {

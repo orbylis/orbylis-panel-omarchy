@@ -7,8 +7,8 @@ public class PanelPlugins.Desktop : Object {
     public Hyprland.Snapshot state { get; private set; default = new Hyprland.Snapshot (); }
     public signal void events (string[] lines);
 
-    private const string GALA = "com.oculusdesktop.gala.DesktopIntegration";
-    private const string GALA_PATH = "/com/oculusdesktop/gala/DesktopIntegration";
+    private const string GALA = "org.orbylis.gala.DesktopIntegration";
+    private const string GALA_PATH = "/org/orbylis/gala/DesktopIntegration";
 
     private DBusConnection? bus;
     private uint refresh_id = 0;

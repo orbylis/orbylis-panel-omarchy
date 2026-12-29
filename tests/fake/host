@@ -1,6 +1,6 @@
 #!/bin/sh
 # Stands for the Qt host: the test is the one that talks on its socket
-[ -n "$FAKE_LOG" ] && echo "host $OCULUS_PLUGIN_ID" >> "$FAKE_LOG"
-[ -n "$FAKE_LOG" ] && echo "host $OCULUS_PLUGIN_ID path=$PATH omarchy=$OMARCHY_PATH" >> "$FAKE_LOG.env"
+[ -n "$FAKE_LOG" ] && echo "host $ORBYLIS_PLUGIN_ID" >> "$FAKE_LOG"
+[ -n "$FAKE_LOG" ] && echo "host $ORBYLIS_PLUGIN_ID path=$PATH omarchy=$OMARCHY_PATH" >> "$FAKE_LOG.env"
 [ -e "$FAKE_LOG.crash" ] && exit 1
 exec sleep 300

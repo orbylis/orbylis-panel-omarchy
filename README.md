@@ -1,4 +1,4 @@
-# oculus-panel-omarchy
+# orbylis-panel-omarchy
 
 Omarchy bar plugins in Wingpanel. **Not ready to ship:** nothing packages or enables this yet.
 
@@ -18,30 +18,30 @@ surfaces. A plugin that hard-codes its own colors, corners or font keeps them.
 
 ## Sandbox
 Each plugin runs in its own `bubblewrap` sandbox: `/usr` and its own folder read-only, a state folder as its home, no
-network, no D-Bus, and a Wayland security context that is granted layer-shell and `oculus_panel_attach_v1` only. More
-is given by `~/.config/oculus-desktop/panel-plugins/<id>.json`:
+network, no D-Bus, and a Wayland security context that is granted layer-shell and `orbylis_panel_attach_v1` only. More
+is given by `~/.config/orbylis-desktop/panel-plugins/<id>.json`:
 
     {"network": false, "system_monitor": false, "windows": false, "clipboard": false, "full_access": false,
      "folders": [{"path": "~/.claude", "write": false}], "session_bus": [], "system_bus": []}
 
-`oculus-panel-plugins --scan <plugin folder>` proposes such a file from the code. `full_access` removes the sandbox and
+`orbylis-panel-plugins --scan <plugin folder>` proposes such a file from the code. `full_access` removes the sandbox and
 is ignored for accounts a parent supervises. Outside the sandbox a plugin can only ask the broker on its
 `broker.sock` to show a notification, open a web or mail address, or open a terminal that runs a command inside the
 same sandbox.
 
 Without `clipboard` a plugin can copy but not read what was copied, which includes pasting into its own fields. Mutter
-enforces this (`oculus-mutter` patch `0011`), by the plugin's security context.
+enforces this (`orbylis-mutter` patch `0011`), by the plugin's security context.
 
 Limits: with `network` the plugin also reaches services on localhost; with `system_monitor` it sees every process.
 
 ## Parts
-- `src/manager`: `com.oculusdesktop.PanelPlugins`, started over D-Bus. Reads `~/.config/omarchy/shell.json` and
+- `src/manager`: `org.orbylis.PanelPlugins`, started over D-Bus. Reads `~/.config/omarchy/shell.json` and
   `plugins/<id>/manifest.json`, runs one host per widget and talks to it over a socket in
-  `$XDG_RUNTIME_DIR/oculus-panel-plugins/`. It registers each widget with Wingpanel's `com.oculusdesktop.PanelIndicators`
+  `$XDG_RUNTIME_DIR/orbylis-panel-plugins/`. It registers each widget with Wingpanel's `org.orbylis.PanelIndicators`
   service (`src/manager/Wingpanel.vala`), which keeps an empty place for it in the panel, in the bar's order, and decides
   which popover or plugin panel is open. Wingpanel starts the manager.
-- `src/sandbox`: `oculus-panel-sandbox`, which sets up the security context and runs bubblewrap.
-- `host`: Quickshell at Omarchy's pinned commit plus the `Oculus.Panel` QML module, and `shell/shell.qml`.
+- `src/sandbox`: `orbylis-panel-sandbox`, which sets up the security context and runs bubblewrap.
+- `host`: Quickshell at Omarchy's pinned commit plus the `Orbylis.Panel` QML module, and `shell/shell.qml`.
   The host draws the widget over its slot; gala keeps that surface with the panel (`attach_to_panel`).
 - `third_party`: Quickshell `2b4501a` with the patches beside it applied (LGPL-3.0), and Omarchy 4.6.3's
   `shell/Ui` and `shell/Commons` (MIT). The latter differ from upstream, so reapply on an Omarchy update:
@@ -56,7 +56,7 @@ color. Under Tokyo `shell.toml` has a `[square]` section. Under Stained Glass `s
 the others are not there.
 
 ## Omarchy's menu
-`omarchy-menu` opens the Oculus screen that matches the part of the menu asked for (`src/manager/Menu.vala`): the app
+`omarchy-menu` opens the Orbylis screen that matches the part of the menu asked for (`src/manager/Menu.vala`): the app
 launcher, quick settings or a System Settings page. `omarchy-menu-select` shows a list to pick from, in the plugin's own
 host. A plugin cannot add to either.
 
@@ -94,9 +94,9 @@ configuration, special workspaces, focus grabs, `hyprsunset`) answers that it is
 ## Build
     meson setup build --prefix=/usr && meson test -C build && meson install -C build
     cmake -G Ninja -S host -B build-host -DCMAKE_BUILD_TYPE=RelWithDebInfo && cmake --build build-host
-    install -Dm755 build-host/quickshell/src/oculus-panel-host /usr/libexec/oculus-panel-host
+    install -Dm755 build-host/quickshell/src/orbylis-panel-host /usr/libexec/orbylis-panel-host
 
-Needs a gala with the `oculus_panel_attach_v1` global and a Wingpanel with `com.oculusdesktop.PanelIndicators`.
+Needs a gala with the `orbylis_panel_attach_v1` global and a Wingpanel with `org.orbylis.PanelIndicators`.
 
 ## Tests
 

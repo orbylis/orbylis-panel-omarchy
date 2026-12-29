@@ -20,8 +20,8 @@ def fail(message):
 if len(args) >= 2 and args[0] != "shell":
     try:
         bus = Gio.bus_get_sync(Gio.BusType.SESSION)
-        found, result = bus.call_sync("com.oculusdesktop.PanelPlugins", "/com/oculusdesktop/PanelPlugins",
-                                      "com.oculusdesktop.PanelPlugins", "CallTarget",
+        found, result = bus.call_sync("org.orbylis.PanelPlugins", "/org/orbylis/PanelPlugins",
+                                      "org.orbylis.PanelPlugins", "CallTarget",
                                       GLib.Variant("(ssas)", (args[0], args[1], args[2:])),
                                       GLib.VariantType("(bs)"), Gio.DBusCallFlags.NONE, 10000, None).unpack()
     except GLib.Error as error:
@@ -39,8 +39,8 @@ method, plugin, rest = args[1], args[2], args[3:]
 function = rest.pop(0) if method == "call" and rest else ""
 try:
     bus = Gio.bus_get_sync(Gio.BusType.SESSION)
-    done = bus.call_sync("com.oculusdesktop.PanelPlugins", "/com/oculusdesktop/PanelPlugins",
-                         "com.oculusdesktop.PanelPlugins", "Request",
+    done = bus.call_sync("org.orbylis.PanelPlugins", "/org/orbylis/PanelPlugins",
+                         "org.orbylis.PanelPlugins", "Request",
                          GLib.Variant("(ssss)", (plugin, method, " ".join(rest), function)),
                          GLib.VariantType("(b)"), Gio.DBusCallFlags.NONE, 5000, None).unpack()[0]
 except GLib.Error as error:

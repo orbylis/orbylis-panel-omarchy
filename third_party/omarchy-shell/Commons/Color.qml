@@ -84,13 +84,13 @@ QtObject {
     return color
   }
 
-  // Glass (Oculus): a theme that sets glass.alpha below 1 makes panels and menus see-through, blurred and
+  // Glass (Orbylis): a theme that sets glass.alpha below 1 makes panels and menus see-through, blurred and
   // stained with glass.stain of the accent. The containers apply it, so a plugin that paints a window of its own
   // with popups.background stays solid rather than see-through with no blur behind it.
   readonly property real glassAlpha: pickAlpha("glass.alpha", 1.0)
   readonly property bool glass: glassAlpha < 1
 
-  // Square (Oculus): the Tokyo theme's look. The host rounds nothing, and Elementary.qml draws the controls flat.
+  // Square (Orbylis): the Tokyo theme's look. The host rounds nothing, and Elementary.qml draws the controls flat.
   readonly property bool square: pick("square.corners", "") === "true"
 
   function glassed(base) {

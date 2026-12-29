@@ -1,7 +1,7 @@
 qt_add_library(quickshell-wayland-toplevel-management STATIC
 	wlr_toplevel.cpp
 	qml.cpp
-	oculus.cpp
+	orbylis.cpp
 )
 
 qt_add_qml_module(quickshell-wayland-toplevel-management

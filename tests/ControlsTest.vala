@@ -134,7 +134,7 @@ private void test_bluetooth () {
     assert_cmpstr (ask ("bluetooth", { "maybe" }), EQ, "error: on, off or is-on");
     has_adapter = false;
     assert_cmpstr (ask ("bluetooth", { "off" }), EQ, "error: there is no Bluetooth here");
-    assert_cmpstr (ask ("fans"), EQ, "error: not supported on Oculus");
+    assert_cmpstr (ask ("fans"), EQ, "error: not supported on Orbylis");
 }
 
 private bool focus (string pattern, bool titles) {
@@ -285,9 +285,9 @@ int main (string[] args) {
             }
             return null;
         });
-        foreach (unowned var name in new string[] { "com.oculusdesktop.gala.BrightnessManager",
+        foreach (unowned var name in new string[] { "org.orbylis.gala.BrightnessManager",
                                                     "org.freedesktop.UPower.PowerProfiles", "org.freedesktop.UPower",
-                                                    "org.bluez", "com.oculusdesktop.gala.DesktopIntegration",
+                                                    "org.bluez", "org.orbylis.gala.DesktopIntegration",
                                                     "org.freedesktop.login1" }) {
             server.call_sync ("org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",
                               new Variant ("(su)", name, 0), null, NONE, -1);

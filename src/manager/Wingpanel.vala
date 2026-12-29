@@ -3,13 +3,13 @@
  */
 
 /**
- * Puts each plugin's widget in the panel, through Wingpanel's com.oculusdesktop.PanelIndicators service: Wingpanel
+ * Puts each plugin's widget in the panel, through Wingpanel's org.orbylis.PanelIndicators service: Wingpanel
  * keeps an empty place as wide as the widget, says where it is, and decides which popover or plugin panel is open.
  * The plugin's host draws over the place.
  */
 public class PanelPlugins.Wingpanel : Object {
-    private const string NAME = "com.oculusdesktop.PanelIndicators";
-    private const string PATH = "/com/oculusdesktop/PanelIndicators";
+    private const string NAME = "org.orbylis.PanelIndicators";
+    private const string PATH = "/org/orbylis/PanelIndicators";
     private const uint VERSION = 1;
 
     private class Entry {

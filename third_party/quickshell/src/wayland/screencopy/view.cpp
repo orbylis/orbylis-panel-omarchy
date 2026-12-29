@@ -83,13 +83,13 @@ void ScreencopyView::setLive(bool live) {
 	emit this->liveChanged();
 }
 
-quint64 ScreencopyView::oculusAddress() const {
+quint64 ScreencopyView::orbylisAddress() const {
 	auto* source = qobject_cast<toplevel::Toplevel*>(this->mCaptureSource);
-	return source ? source->oculusAddress() : 0;
+	return source ? source->orbylisAddress() : 0;
 }
 
 void ScreencopyView::fetchPicture() {
-	auto address = this->oculusAddress();
+	auto address = this->orbylisAddress();
 	if (address == 0 || this->mFetching) return;
 	this->mFetching = true;
 
@@ -99,9 +99,9 @@ void ScreencopyView::fetchPicture() {
 	                                                    : this->bConstraintSize.value();
 	size = size.isEmpty() ? QSizeF(480, 300) : size * scale;
 
-	toplevel::OculusWindows::picture(address, size.toSize(), this, [this, address](const QImage& picture) {
+	toplevel::OrbylisWindows::picture(address, size.toSize(), this, [this, address](const QImage& picture) {
 		this->mFetching = false;
-		if (address != this->oculusAddress() || picture.isNull()) return;
+		if (address != this->orbylisAddress() || picture.isNull()) return;
 		this->mPicture = picture;
 		this->mPictureChanged = true;
 		this->setFlag(QQuickItem::ItemHasContents);
@@ -113,7 +113,7 @@ void ScreencopyView::fetchPicture() {
 
 void ScreencopyView::createContext() {
 	this->destroyContext(false);
-	if (this->oculusAddress() != 0) {
+	if (this->orbylisAddress() != 0) {
 		this->fetchPicture();
 		this->mPictureTimer.start();
 		return;
@@ -157,7 +157,7 @@ void ScreencopyView::destroyContext(bool update) {
 }
 
 void ScreencopyView::captureFrame() {
-	if (this->oculusAddress() != 0) this->fetchPicture();
+	if (this->orbylisAddress() != 0) this->fetchPicture();
 	else if (this->context) this->context->captureFrame();
 	else qmlWarning(this) << "Cannot capture frame, as no recording context is ready.";
 }
@@ -179,7 +179,7 @@ void ScreencopyView::componentComplete() {
 	this->QQuickItem::componentComplete();
 
 	// Pictures need none of the graphics buffers
-	if (toplevel::OculusWindows::inSandbox()) {
+	if (toplevel::OrbylisWindows::inSandbox()) {
 		this->onBuffersReady();
 		return;
 	}

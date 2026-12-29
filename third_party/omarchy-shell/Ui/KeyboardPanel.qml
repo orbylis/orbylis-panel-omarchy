@@ -184,7 +184,7 @@ PanelWindow {
     width: root.screenW
     height: root.screenH
 
-    // Oculus: the bar strip is Wingpanel's. Clicks there go to the windows beneath: the panel itself, or the
+    // Orbylis: the bar strip is Wingpanel's. Clicks there go to the windows beneath: the panel itself, or the
     // plugin's own slot.
     Region {
       intersection: Intersection.Subtract

@@ -122,7 +122,7 @@ public class PanelPlugins.HyprlandServer : Object {
             var action = Hyprland.dispatch (desktop.state, command.substring (9));
             if (action == null) {
                 message ("Not supported: %s", command);
-                return "not supported on Oculus";
+                return "not supported on Orbylis";
             }
             desktop.perform (action);
             return "ok";

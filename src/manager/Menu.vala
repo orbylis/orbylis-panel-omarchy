@@ -3,7 +3,7 @@
  */
 
 /**
- * Omarchy's menu, answered with Oculus's own screens. A plugin names a route of that menu ("setup.network", or an
+ * Omarchy's menu, answered with Orbylis's own screens. A plugin names a route of that menu ("setup.network", or an
  * alias of one); it can only ever open one of the screens listed here.
  */
 namespace PanelPlugins.Menu {
@@ -67,7 +67,7 @@ namespace PanelPlugins.Menu {
         return null;
     }
 
-    /** "indicator:<name>" or a settings:// address, or null where Oculus has nothing for it */
+    /** "indicator:<name>" or a settings:// address, or null where Orbylis has nothing for it */
     public string? screen (string route) {
         var id = route == "" ? "root" : route;
         for (int i = 0; i < ALIASES.length[0]; i++) {
@@ -94,7 +94,7 @@ namespace PanelPlugins.Menu {
 
     public void open (string screen) throws Error {
         if (screen.has_prefix ("indicator:")) {
-            new Subprocess (NONE, "com.oculusdesktop.wingpanel", "--toggle-indicator=" + screen.substring (10));
+            new Subprocess (NONE, "org.orbylis.panel", "--toggle-indicator=" + screen.substring (10));
         } else {
             AppInfo.launch_default_for_uri (screen, null);
         }

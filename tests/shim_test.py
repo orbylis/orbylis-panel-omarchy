@@ -36,7 +36,7 @@ class Launching(unittest.TestCase):
                 connection.sendall(json.dumps({"ok": True, "result": "yes" if found else ""}).encode() + b"\n")
 
     def run_shim(self, *command):
-        environment = dict(os.environ, OCULUS_PLUGIN_BROKER=os.path.join(self.dir, "broker.sock"),
+        environment = dict(os.environ, ORBYLIS_PLUGIN_BROKER=os.path.join(self.dir, "broker.sock"),
                            PATH=self.dir + ":" + os.environ["PATH"])
         return subprocess.run(command, env=environment, capture_output=True, text=True, timeout=20)
 

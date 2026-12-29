@@ -9,7 +9,7 @@
 
 struct wl_surface;
 
-/// Makes the layer surface holding `item` part of the top panel (oculus_panel_attach_v1.attach).
+/// Makes the layer surface holding `item` part of the top panel (orbylis_panel_attach_v1.attach).
 /// The request is sent after the surface has drawn, and again whenever Qt makes a new surface for the window.
 class PanelAttach: public QObject {
 	Q_OBJECT;

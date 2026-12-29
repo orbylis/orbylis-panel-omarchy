@@ -14,7 +14,7 @@ public class PanelPlugins.Folder : Object {
 
 /**
  * What a plugin may do beyond drawing itself, as the user approved it. Kept in
- * ~/.config/oculus-desktop/panel-plugins/<id>.json, which no sandboxed plugin can write.
+ * ~/.config/orbylis-desktop/panel-plugins/<id>.json, which no sandboxed plugin can write.
  */
 public class PanelPlugins.Permissions : Object {
     public bool network { get; set; }
@@ -36,7 +36,7 @@ public class PanelPlugins.Permissions : Object {
     // Talking to any of these is a way out of the sandbox
     private const string[] ESCAPES = {
         "org.freedesktop.DBus", "org.freedesktop.systemd1", "org.freedesktop.Flatpak", "ca.desrt.dconf",
-        "org.gtk.vfs", "org.gnome.SessionManager", "org.gnome.Shell", "org.gnome.Mutter", "com.oculusdesktop",
+        "org.gtk.vfs", "org.gnome.SessionManager", "org.gnome.Shell", "org.gnome.Mutter", "org.orbylis",
         "io.elementary", "org.freedesktop.impl.portal", "org.freedesktop.PolicyKit1", "org.freedesktop.secrets"
     };
 
@@ -44,9 +44,9 @@ public class PanelPlugins.Permissions : Object {
     // holds one of them. A plugin that must have these needs full access, which the user chooses by name.
     private const string[] PRIVATE = {
         ".ssh", ".gnupg", ".password-store", ".aws", ".azure", ".kube", ".docker", ".netrc", ".git-credentials",
-        ".config/gh", ".config/gcloud", ".config/oculus-desktop", ".config/google-chrome", ".config/chromium",
+        ".config/gh", ".config/gcloud", ".config/orbylis-desktop", ".config/google-chrome", ".config/chromium",
         ".config/BraveSoftware", ".mozilla", ".thunderbird", ".var", ".local/share/keyrings", ".local/share/kwalletd",
-        ".local/state/oculus-panel-plugins", ".local/state/omarchy"
+        ".local/state/orbylis-panel-plugins", ".local/state/omarchy"
     };
 
     // Folders that hold what runs, or what decides what may run: never writable by a plugin

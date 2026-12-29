@@ -4,7 +4,7 @@
 
 /**
  * The theme files Omarchy's kit reads: colors.toml from the desktop's light or dark style and accent color, and a
- * shell.toml that gives panels the Oculus look. The kit watches them, so plugins follow a change at once.
+ * shell.toml that gives panels the Orbylis look. The kit watches them, so plugins follow a change at once.
  *
  * Under the Stained Glass theme shell.toml also asks for glass: the kit's panels and menus turn see-through, take a
  * little of the accent color and ask the compositor to blur what is behind them. Never under high contrast.
@@ -21,7 +21,7 @@ public class PanelPlugins.Theme : Object {
     private bool high_contrast = false;
 
     private const string APPEARANCE = "org.freedesktop.appearance";
-    private const string DESKTOP = "io.elementary.settings-daemon.interface";
+    private const string DESKTOP = "org.orbylis.settings-daemon.interface";
 
     public Theme (string dir) {
         Object (dir: dir);

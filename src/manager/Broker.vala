@@ -365,7 +365,7 @@ public class PanelPlugins.Broker : Object {
                     foreach (unowned var arg in terminal_command (command)) {
                         quoted += Shell.quote (arg);
                     }
-                    new Subprocess (NONE, "com.oculusdesktop.terminal", "--execute=" + string.joinv (" ", quoted));
+                    new Subprocess (NONE, "org.orbylis.terminal", "--execute=" + string.joinv (" ", quoted));
                     return null;
             }
         } catch (Error e) {
@@ -424,7 +424,7 @@ public class PanelPlugins.Broker : Object {
 
         var screen = Menu.screen (mode == "keybindings" ? mode : get_string (object, "menu"));
         if (screen == null) {
-            return "not on Oculus";
+            return "not on Orbylis";
         }
         if (too_soon ("menu")) {
             return "too soon";

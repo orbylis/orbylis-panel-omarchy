@@ -69,7 +69,7 @@ void main (string[] args) {
         loop.run ();
         Source.remove (limit);
         server.stop ();
-        assert (lines[0] == "activelayout>>oculus-keyboard,");
+        assert (lines[0] == "activelayout>>orbylis-keyboard,");
         assert (lines[1] == "configreloaded>>");
     });
 

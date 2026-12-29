@@ -3,16 +3,16 @@
 qt6 = import('qt6')
 qt = dependency('qt6', modules: ['Core', 'Gui', 'Network', 'Qml', 'Quick', 'Test'], private_headers: true)
 module = '../../host/module'
-protocol = '..' / '..' / 'host' / 'module' / 'oculus-desktop-shell-v1.xml'
+protocol = '..' / '..' / 'host' / 'module' / 'orbylis-desktop-shell-v1.xml'
 attach_protocol = [
-    custom_target(output: 'oculus-desktop-shell-v1-client-protocol.h', input: protocol,
+    custom_target(output: 'orbylis-desktop-shell-v1-client-protocol.h', input: protocol,
                   command: [scanner, 'client-header', '@INPUT@', '@OUTPUT@']),
-    custom_target(output: 'oculus-desktop-shell-v1-protocol.c', input: protocol,
+    custom_target(output: 'orbylis-desktop-shell-v1-protocol.c', input: protocol,
                   command: [scanner, 'private-code', '@INPUT@', '@OUTPUT@']),
 ]
 
 host_module = static_library(
-    'oculus-panel-module',
+    'orbylis-panel-module',
     module / 'hostlink.cpp', module / 'pluginshell.cpp', module / 'pluginloader.cpp', module / 'selectmodel.cpp',
     module / 'tooltipstate.cpp', module / 'panelattach.cpp',
     qt6.compile_moc(headers: [module / 'hostlink.hpp', module / 'pluginshell.hpp', module / 'pluginloader.hpp',

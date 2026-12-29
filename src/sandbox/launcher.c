@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //
-// oculus-panel-sandbox APP_ID SOCKET -- COMMAND...
+// orbylis-panel-sandbox APP_ID SOCKET -- COMMAND...
 //
 // Makes a Wayland security context that listens on SOCKET, so that the compositor treats whatever connects there as
 // the sandboxed app APP_ID, then runs COMMAND (bubblewrap, with SOCKET bound in). Without a security context nothing
@@ -26,13 +26,13 @@ static void on_global(void *data, struct wl_registry *registry, uint32_t name, c
 static void on_global_remove(void *data, struct wl_registry *registry, uint32_t name) {}
 
 static int fail(const char *what) {
-	fprintf(stderr, "oculus-panel-sandbox: %s: %s\n", what, strerror(errno));
+	fprintf(stderr, "orbylis-panel-sandbox: %s: %s\n", what, strerror(errno));
 	return 1;
 }
 
 int main(int argc, char **argv) {
 	if (argc < 5 || strcmp(argv[3], "--") != 0) {
-		fprintf(stderr, "usage: oculus-panel-sandbox APP_ID SOCKET -- COMMAND...\n");
+		fprintf(stderr, "usage: orbylis-panel-sandbox APP_ID SOCKET -- COMMAND...\n");
 		return 2;
 	}
 
@@ -63,13 +63,13 @@ int main(int argc, char **argv) {
 	wl_registry_add_listener(registry, &registry_listener, NULL);
 	wl_display_roundtrip(display);
 	if (manager == NULL) {
-		fprintf(stderr, "oculus-panel-sandbox: the compositor has no security context, not running\n");
+		fprintf(stderr, "orbylis-panel-sandbox: the compositor has no security context, not running\n");
 		return 1;
 	}
 
 	struct wp_security_context_v1 *context =
 		wp_security_context_manager_v1_create_listener(manager, listener, lifetime[0]);
-	wp_security_context_v1_set_sandbox_engine(context, "com.oculusdesktop.PanelPlugins");
+	wp_security_context_v1_set_sandbox_engine(context, "org.orbylis.PanelPlugins");
 	wp_security_context_v1_set_app_id(context, argv[1]);
 	wp_security_context_v1_commit(context);
 	if (wl_display_roundtrip(display) < 0)

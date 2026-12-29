@@ -1,6 +1,6 @@
 #pragma once
 
-// Oculus: a plugin's sandbox has no wlr foreign toplevel protocol. Windows come from the stand-in for Hyprland's
+// Orbylis: a plugin's sandbox has no wlr foreign toplevel protocol. Windows come from the stand-in for Hyprland's
 // sockets, and pictures of them from the manager outside, each only if the plugin was allowed.
 
 #include <functional>
@@ -15,20 +15,20 @@
 
 namespace qs::wayland::toplevel {
 
-struct OculusWindow {
+struct OrbylisWindow {
 	quint64 address = 0;
 	QString appId;
 	QString title;
 	bool activated = false;
 };
 
-class OculusWindows: public QObject {
+class OrbylisWindows: public QObject {
 	Q_OBJECT;
 
 public:
-	using Listener = std::function<void(const QList<OculusWindow>&)>;
+	using Listener = std::function<void(const QList<OrbylisWindow>&)>;
 
-	OculusWindows(Listener listener, QObject* parent);
+	OrbylisWindows(Listener listener, QObject* parent);
 
 	static bool inSandbox();
 	static void dispatch(const QString& command);

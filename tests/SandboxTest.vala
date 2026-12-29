@@ -22,7 +22,7 @@ private bool has_bind (GenericArray<string> args, string kind, string source) {
 private GenericArray<string> arguments (Permissions permissions) {
     var paths = new Sandbox.Paths () {
         home = "/home/u", runtime_dir = "/run/user/1", plugin_dir = "/home/u/.config/omarchy/plugins/a",
-        state_dir = "/home/u/.local/state/oculus-panel-plugins/a", omarchy_path = "/usr/share/o",
+        state_dir = "/home/u/.local/state/orbylis-panel-plugins/a", omarchy_path = "/usr/share/o",
         theme_dir = "/run/user/1/theme"
     };
     return Sandbox.arguments (paths, permissions, "a");
@@ -57,7 +57,7 @@ void main (string[] args) {
         var sandbox = arguments (Permissions.load ("/nonexistent"));
         assert (has (sandbox, "--unshare-all") && !has (sandbox, "--share-net"));
         assert (!has_bind (sandbox, "--ro-bind", "/proc"));
-        assert (has_bind (sandbox, "--bind", "/home/u/.local/state/oculus-panel-plugins/a"));
+        assert (has_bind (sandbox, "--bind", "/home/u/.local/state/orbylis-panel-plugins/a"));
         assert (!has_bind (sandbox, "--bind", "/home/u") && !has_bind (sandbox, "--ro-bind", "/home/u"));
         assert (!has (sandbox, "--new-session")); // added for the host only
     });
@@ -102,7 +102,7 @@ void main (string[] args) {
     Test.add_func ("/sandbox/dbus-names", () => {
         assert (Permissions.is_allowed_name ("org.bluez"));
         assert (Permissions.is_allowed_name ("org.mpris.MediaPlayer2.*"));
-        foreach (unowned var name in new string[] { "org.freedesktop.systemd1", "com.oculusdesktop.PanelPlugins",
+        foreach (unowned var name in new string[] { "org.freedesktop.systemd1", "org.orbylis.PanelPlugins",
                                                     "org.*", "*", ":1.2", "org.freedesktop.Flatpak" }) {
             assert (!Permissions.is_allowed_name (name));
         }

@@ -7,7 +7,7 @@ public struct PanelPlugins.WidgetInfo {
     public uint width;
 }
 
-[DBus (name = "com.oculusdesktop.PanelPlugins")]
+[DBus (name = "org.orbylis.PanelPlugins")]
 public class PanelPlugins.Service : Object {
     /** A widget was added or removed */
     public signal void changed ();
@@ -26,7 +26,7 @@ public class PanelPlugins.Service : Object {
         allow_full_access = yield may_have_full_access ();
 
         config_dir = Path.build_filename (Environment.get_user_config_dir (), "omarchy");
-        runtime_dir = Path.build_filename (Environment.get_user_runtime_dir (), "oculus-panel-plugins");
+        runtime_dir = Path.build_filename (Environment.get_user_runtime_dir (), "orbylis-panel-plugins");
         DirUtils.create_with_parents (runtime_dir, 0700);
         DirUtils.create_with_parents (Path.build_filename (config_dir, "plugins"), 0755);
         var permissions_dir = Path.get_dirname (Host.permissions_path ("x"));
@@ -178,8 +178,8 @@ public class PanelPlugins.Service : Object {
     private async bool may_have_full_access () {
         try {
             var bus = yield Bus.get (BusType.SYSTEM);
-            var reply = yield bus.call ("com.oculusdesktop.Family1", "/com/oculusdesktop/Family1",
-                                        "com.oculusdesktop.Family1", "CanAsk", null, new VariantType ("(b)"),
+            var reply = yield bus.call ("org.orbylis.Family1", "/org/orbylis/Family1",
+                                        "org.orbylis.Family1", "CanAsk", null, new VariantType ("(b)"),
                                         DBusCallFlags.NONE, 5000);
             bool supervised;
             reply.get ("(b)", out supervised);
@@ -258,7 +258,7 @@ public class PanelPlugins.Application : GLib.Application {
     private PanelPlugins.Service service = new PanelPlugins.Service ();
 
     public Application () {
-        Object (application_id: "com.oculusdesktop.PanelPlugins", flags: ApplicationFlags.IS_SERVICE);
+        Object (application_id: "org.orbylis.PanelPlugins", flags: ApplicationFlags.IS_SERVICE);
     }
 
     public override bool dbus_register (DBusConnection connection, string object_path) throws Error {

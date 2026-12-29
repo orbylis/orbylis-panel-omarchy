@@ -1,4 +1,4 @@
-#include "oculus.hpp"
+#include "orbylis.hpp"
 #include <utility>
 
 #include <qjsonarray.h>
@@ -42,7 +42,7 @@ void ask(const QString& path, const QByteArray& request, bool line, QObject* con
 
 } // namespace
 
-OculusWindows::OculusWindows(Listener listener, QObject* parent)
+OrbylisWindows::OrbylisWindows(Listener listener, QObject* parent)
     : QObject(parent)
     , listener(std::move(listener)) {
 	auto path = hyprlandSocket(".socket2.sock");
@@ -51,7 +51,7 @@ OculusWindows::OculusWindows(Listener listener, QObject* parent)
 	// Several events come together, such as a new window and its focus
 	this->soon.setSingleShot(true);
 	this->soon.setInterval(50);
-	QObject::connect(&this->soon, &QTimer::timeout, this, &OculusWindows::refresh);
+	QObject::connect(&this->soon, &QTimer::timeout, this, &OrbylisWindows::refresh);
 	QObject::connect(&this->events, &QLocalSocket::readyRead, this, [this]() {
 		this->events.readAll();
 		this->soon.start();
@@ -60,11 +60,11 @@ OculusWindows::OculusWindows(Listener listener, QObject* parent)
 	this->refresh();
 }
 
-bool OculusWindows::inSandbox() { return qEnvironmentVariableIsSet("OCULUS_PLUGIN_LAUNCH"); }
+bool OrbylisWindows::inSandbox() { return qEnvironmentVariableIsSet("ORBYLIS_PLUGIN_LAUNCH"); }
 
-void OculusWindows::refresh() {
+void OrbylisWindows::refresh() {
 	ask(hyprlandSocket(".socket.sock"), "j/clients", false, this, [this](const QByteArray& reply) {
-		QList<OculusWindow> windows;
+		QList<OrbylisWindow> windows;
 		for (const auto& entry: QJsonDocument::fromJson(reply).array()) {
 			auto object = entry.toObject();
 			auto address = object.value("address").toString().toULongLong(nullptr, 16);
@@ -80,14 +80,14 @@ void OculusWindows::refresh() {
 	});
 }
 
-void OculusWindows::dispatch(const QString& command) {
+void OrbylisWindows::dispatch(const QString& command) {
 	auto path = hyprlandSocket(".socket.sock");
 	if (path.isEmpty()) return;
 	// Outlives the window it was about, so it has no owner
 	ask(path, ("dispatch " + command).toUtf8(), false, nullptr, [](const QByteArray&) {});
 }
 
-void OculusWindows::picture(
+void OrbylisWindows::picture(
     quint64 address,
     QSize size,
     QObject* context,
@@ -101,7 +101,7 @@ void OculusWindows::picture(
 	};
 	auto line = QJsonDocument(request).toJson(QJsonDocument::Compact) + '\n';
 
-	ask(qEnvironmentVariable("OCULUS_PLUGIN_BROKER"), line, true, context, [done](const QByteArray& reply) {
+	ask(qEnvironmentVariable("ORBYLIS_PLUGIN_BROKER"), line, true, context, [done](const QByteArray& reply) {
 		auto result = QJsonDocument::fromJson(reply).object().value("result").toString();
 		done(QImage::fromData(QByteArray::fromBase64(result.toLatin1()), "PNG"));
 	});

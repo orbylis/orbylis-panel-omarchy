@@ -35,7 +35,7 @@ void Toplevel::onClosed() {
 	delete this;
 }
 
-void Toplevel::update(const OculusWindow& window) {
+void Toplevel::update(const OrbylisWindow& window) {
 	auto old = this->window;
 	this->window = window;
 	if (old.appId != window.appId) emit this->appIdChanged();
@@ -45,12 +45,12 @@ void Toplevel::update(const OculusWindow& window) {
 
 void Toplevel::activate() {
 	if (this->handle) this->handle->activate();
-	else OculusWindows::dispatch("focuswindow address:0x" + QString::number(this->window.address, 16));
+	else OrbylisWindows::dispatch("focuswindow address:0x" + QString::number(this->window.address, 16));
 }
 
 void Toplevel::close() {
 	if (this->handle) this->handle->close();
-	else OculusWindows::dispatch("closewindow address:0x" + QString::number(this->window.address, 16));
+	else OrbylisWindows::dispatch("closewindow address:0x" + QString::number(this->window.address, 16));
 }
 
 QString Toplevel::appId() const { return this->handle ? this->handle->appId() : this->window.appId; }
@@ -145,8 +145,8 @@ void Toplevel::onRectangleProxyDestroyed() {
 }
 
 ToplevelManager::ToplevelManager() {
-	if (OculusWindows::inSandbox()) {
-		new OculusWindows([this](const QList<OculusWindow>& windows) { this->sync(windows); }, this);
+	if (OrbylisWindows::inSandbox()) {
+		new OrbylisWindows([this](const QList<OrbylisWindow>& windows) { this->sync(windows); }, this);
 		return;
 	}
 
@@ -184,7 +184,7 @@ Toplevel* ToplevelManager::forAddress(quint64 address) const {
 	return nullptr;
 }
 
-void ToplevelManager::sync(const QList<OculusWindow>& windows) {
+void ToplevelManager::sync(const QList<OrbylisWindow>& windows) {
 	auto there = [&windows](quint64 address) {
 		for (const auto& window: windows) {
 			if (window.address == address) return true;

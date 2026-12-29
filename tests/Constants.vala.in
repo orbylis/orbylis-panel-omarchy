@@ -1,7 +1,7 @@
 // The service under test runs stand-ins for the programs it starts
 namespace PanelPlugins {
     public const string HOST_PATH = "@FAKE@/host";
-    public const string SHELL_DIR = "/usr/share/oculus-panel-omarchy/shell";
+    public const string SHELL_DIR = "/usr/share/orbylis-panel-omarchy/shell";
     public const string LAUNCHER_PATH = "@FAKE@/launcher";
     public const string EMOJI_PATH = "@FAKE@/emoji";
 }

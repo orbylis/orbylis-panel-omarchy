@@ -7,7 +7,7 @@ import Quickshell.Wayland
 import qs.Commons
 import qs.Commons as Commons
 import qs.Ui
-import Oculus.Panel
+import Orbylis.Panel
 
 Item {
   id: root
@@ -28,7 +28,7 @@ Item {
     color: "transparent"
     exclusionMode: ExclusionMode.Ignore
     WlrLayershell.layer: WlrLayer.Overlay
-    WlrLayershell.namespace: "oculus-panel-plugin-select"
+    WlrLayershell.namespace: "orbylis-panel-plugin-select"
     WlrLayershell.keyboardFocus: picks.active ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     BackgroundEffect.blurRegion: Commons.Color.glass ? blur : null
     Region { id: blur; item: card; radius: card.radius }

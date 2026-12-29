@@ -96,9 +96,9 @@ namespace PanelPlugins.Sandbox {
             "--setenv", "HOME", paths.home, "--setenv", "XDG_RUNTIME_DIR", paths.runtime_dir,
             "--setenv", "PATH", Path.build_filename (paths.omarchy_path, "bin") + ":/usr/bin",
             "--setenv", "OMARCHY_PATH", paths.omarchy_path, "--setenv", "LANG", Environment.get_variable ("LANG") ?? "C.UTF-8",
-            "--setenv", "OCULUS_PLUGIN_ID", id,
+            "--setenv", "ORBYLIS_PLUGIN_ID", id,
             // Quickshell starts apps through the stand-in gtk-launch, which asks outside
-            "--setenv", "OCULUS_PLUGIN_LAUNCH", "1"
+            "--setenv", "ORBYLIS_PLUGIN_LAUNCH", "1"
         });
         add (args, data_dirs);
 
