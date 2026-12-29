@@ -285,7 +285,7 @@ private void plugin (string id, string entry_points) {
 }
 
 private void permissions (string id, string json) {
-    save (config ("orbylis/panel-plugins/" + id + ".json"), json);
+    save (config ("orbylis-desktop/panel-plugins/" + id + ".json"), json);
 }
 
 private void start_daemon (string program) {
@@ -404,7 +404,7 @@ private void test_plugins (string program) {
     assert_true ("--new-session" in launched);
     assert_true ("system_bus_socket" in launched);
     assert_true ("HYPRLAND_INSTANCE_SIGNATURE" in launched);
-    var grant = slurp (config ("orbylis/wayland-grants/org.orbylis.PanelPlugin.alpha.desktop"));
+    var grant = slurp (config ("orbylis-desktop/wayland-grants/org.orbylis.PanelPlugin.alpha.desktop"));
     assert_true ("orbylis_panel_attach_v1;orbylis_clipboard_read;" in grant);
     // With full access the host is run as it is
     wait_until (() => "host beta" in slurp (Path.build_filename (dir, "log")), "beta's host");
@@ -593,7 +593,7 @@ private void test_settings (FakeHost alpha) {
     // A changed permission restarts that plugin; a removed one goes
     permissions ("alpha", "{\"network\":true}");
     wait_until (() => !("orbylis_clipboard_read" in slurp (
-        config ("orbylis/wayland-grants/org.orbylis.PanelPlugin.alpha.desktop"))), "the new grant");
+        config ("orbylis-desktop/wayland-grants/org.orbylis.PanelPlugin.alpha.desktop"))), "the new grant");
     save (config ("omarchy/shell.json"), "{\"bar\":{\"layout\":{\"left\":[\"beta\"]}}}");
     wait_until (() => listed () == "beta:0 ", "alpha to go");
 }
