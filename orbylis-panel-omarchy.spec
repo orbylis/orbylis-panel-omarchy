@@ -51,7 +51,7 @@ BuildRequires:  qt6-qtsvg-devel
 # The attach protocol, and window pictures
 Requires:       orbylis-gala >= 27.0-47
 # The panel indicator service
-Requires:       orbylis-wingpanel >= 27.0-20
+Requires:       orbylis-panel >= 27.0-20
 Requires:       bubblewrap
 Requires:       xdg-dbus-proxy
 Requires:       git-core
