@@ -14,6 +14,9 @@ import qs.Ui
 ShellRoot {
   id: root
 
+  // Tells the shared drawing library which style the theme is, before anything is drawn with it
+  readonly property bool styled: Elementary.dark
+
   readonly property string pluginId: Quickshell.env("ORBYLIS_PLUGIN_ID")
   readonly property string widgetPath: Quickshell.env("ORBYLIS_PLUGIN_WIDGET")
   readonly property string servicePath: Quickshell.env("ORBYLIS_PLUGIN_SERVICE")

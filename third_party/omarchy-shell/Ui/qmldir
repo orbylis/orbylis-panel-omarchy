@@ -7,15 +7,12 @@ BarWidget 1.0 BarWidget.qml
 BackgroundMedia 1.0 BackgroundMedia.qml
 BorderOverlay 1.0 BorderOverlay.qml
 BorderSurface 1.0 BorderSurface.qml
-Bevel 1.0 Bevel.qml
 Button 1.0 Button.qml
 ButtonGroup 1.0 ButtonGroup.qml
 ConfirmDialog 1.0 ConfirmDialog.qml
 HeroButton 1.0 HeroButton.qml
 CursorSurface 1.0 CursorSurface.qml
-DropShadow 1.0 DropShadow.qml
 Dropdown 1.0 Dropdown.qml
-FocusRing 1.0 FocusRing.qml
 EdgeMist 1.0 EdgeMist.qml
 FilterInput 1.0 FilterInput.qml
 IconContentBounds 1.0 IconContentBounds.qml

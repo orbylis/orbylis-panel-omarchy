@@ -1,4 +1,5 @@
 import QtQuick
+import Orbylis.Draw
 import QtQuick.Controls as QQC
 import qs.Commons
 import qs.Commons as Commons

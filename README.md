@@ -45,7 +45,8 @@ Limits: with `network` the plugin also reaches services on localhost; with `syst
   The host draws the widget over its slot; gala keeps that surface with the panel (`attach_to_panel`).
 - `third_party`: Quickshell `2b4501a` with the patches beside it applied (LGPL-3.0), and Omarchy 4.6.3's
   `shell/Ui` and `shell/Commons` (MIT). The latter differ from upstream, so reapply on an Omarchy update:
-  `KeyboardPanel.qml` leaves the bar strip to the windows beneath, the controls look like the desktop's, and
+  `KeyboardPanel.qml` leaves the bar strip to the windows beneath, the controls look like the desktop's (bevels,
+  shadows, focus ring and colors come from `Orbylis.Draw` in `orbylis-qt-quick`; `Elementary.qml` tells it the style), and
   under the Stained Glass theme panels and menus are glass (`Color.glassed`, `PopupCard.qml`, `KeyboardPanel.qml`), and
   under Tokyo the controls are square and flat (`Color.square`, `Elementary.qml`, `Button`, `FocusRing`, `TextField`,
   `ToggleSwitch`, `PanelSlider`, `MultiSelect`, `Dropdown`, `SearchableDropdown`).

@@ -1,4 +1,5 @@
 import QtQuick
+import Orbylis.Draw
 import QtQuick.Controls
 import qs.Commons
 import qs.Commons as Commons
@@ -63,7 +64,7 @@ TextField {
 
   background: BorderSurface {
     color: Elementary.square ? Style.controlFill(root._focused, root._hot, root.foreground, root.accent) : Elementary.entryFill
-    borderSpec: Elementary.square ? root._borderSpec : Border.flat((root._focused || root.hasCursor) && (Elementary.square || !Elementary.dark) ? Color.accent : Elementary.border, 1)
+    borderSpec: Elementary.square ? root._borderSpec : Border.flat((root._focused || root.hasCursor) && (Elementary.square || !Elementary.dark) ? Commons.Color.accent : Elementary.border, 1)
     radius: Elementary.controlRadius
 
     DropShadow { sunken: true }

@@ -1,4 +1,5 @@
 import QtQuick
+import Orbylis.Draw
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland

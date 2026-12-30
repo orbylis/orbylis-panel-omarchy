@@ -61,6 +61,8 @@ Requires:       jq
 # The names of keyboard layouts
 Requires:       libxkbcommon-utils
 Requires:       rsms-inter-fonts
+# How the kit's controls are drawn (the Orbylis.Draw QML module)
+Requires:       orbylis-qt-quick >= 27.0-1
 # Plugins draw their icons with Nerd Font glyphs, as Omarchy ships them
 Requires:       cascadia-mono-nf-fonts
 Requires:       qt6-qtsvg%{?_isa}
